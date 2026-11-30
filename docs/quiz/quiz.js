@@ -103,10 +103,25 @@
   }
 
   /* ---------- hand-drawn red-pen marks ---------- */
-  var MARKS = {
-    right: '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M33 7c-14 0-26 10-26 25 0 14 11 25 25 25 15 0 25-11 25-25C57 18 46 8 31 9" /></svg>',
-    wrong: '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M12 12c13 12 27 26 40 41" /><path d="M52 10C39 24 26 38 11 53" /></svg>'
+  var MARK_PATHS = {
+    right: ['M33 7c-14 0-26 10-26 25 0 14 11 25 25 25 15 0 25-11 25-25C57 18 46 8 31 9'],
+    wrong: ['M12 12c13 12 27 26 40 41', 'M52 10C39 24 26 38 11 53']
   };
+  function createMarkSvg(kind) {
+    var paths = MARK_PATHS[kind];
+    if (!paths) return null;
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 64 64');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    paths.forEach(function (d) {
+      var p = document.createElementNS(ns, 'path');
+      p.setAttribute('d', d);
+      svg.appendChild(p);
+    });
+    return svg;
+  }
 
   /* ---------- nav ---------- */
   function initNav() {
@@ -166,18 +181,31 @@
     var empty = document.createElement('div');
     empty.className = 'empty-state';
     empty.hidden = true;
-    empty.innerHTML = '<img src="img/empty-ring.webp" alt="" width="160" height="160" loading="lazy">' +
-      '<p class="empty-title"></p><p class="empty-body"></p>' +
-      '<button type="button" class="chip-button" data-empty-all>전체 문제 보기</button>';
+    var emptyImg = document.createElement('img');
+    emptyImg.src = 'img/empty-ring.webp';
+    emptyImg.alt = '';
+    emptyImg.width = 160;
+    emptyImg.height = 160;
+    emptyImg.loading = 'lazy';
+    var emptyTitle = document.createElement('p');
+    emptyTitle.className = 'empty-title';
+    var emptyBody = document.createElement('p');
+    emptyBody.className = 'empty-body';
+    var emptyBtn = document.createElement('button');
+    emptyBtn.type = 'button';
+    emptyBtn.className = 'chip-button';
+    emptyBtn.setAttribute('data-empty-all', '');
+    emptyBtn.textContent = '전체 문제 보기';
+    empty.append(emptyImg, emptyTitle, emptyBody, emptyBtn);
     var lastCard = cards[cards.length - 1];
     lastCard.parentNode.insertBefore(empty, lastCard.nextSibling);
-    empty.querySelector('[data-empty-all]').addEventListener('click', function () { setFilter('all'); });
+    emptyBtn.addEventListener('click', function () { setFilter('all'); });
 
     cards.forEach(function (card) {
       var q = card.getAttribute('data-q');
       /* multi-line program output (Python, SQL result rows) keeps its line breaks */
       card.querySelectorAll('.answer-value').forEach(function (v) {
-        if (v.innerHTML.indexOf('\n') !== -1 && !v.querySelector('br')) v.classList.add('is-pre');
+        if ((v.textContent || '').indexOf('\n') !== -1 && !v.querySelector('br')) v.classList.add('is-pre');
       });
       var header = card.querySelector('.question-header');
       var numEl = card.querySelector('.q-num');
@@ -199,9 +227,26 @@
       grade.className = 'grade';
       grade.setAttribute('role', 'group');
       grade.setAttribute('aria-label', (numEl ? numEl.firstChild.textContent.trim() : '문제 ' + q) + ' 채점');
-      grade.innerHTML = '<span class="grade-label">내 답은 어땠나요?</span>' +
-        '<button type="button" class="grade-btn" data-grade="right" aria-pressed="false"><span class="grade-glyph">' + MARKS.right + '</span>맞았어요</button>' +
-        '<button type="button" class="grade-btn" data-grade="wrong" aria-pressed="false"><span class="grade-glyph">' + MARKS.wrong + '</span>틀렸어요</button>';
+      var gradeLabel = document.createElement('span');
+      gradeLabel.className = 'grade-label';
+      gradeLabel.textContent = '내 답은 어땠나요?';
+      grade.appendChild(gradeLabel);
+      [
+        { key: 'right', text: '맞았어요' },
+        { key: 'wrong', text: '틀렸어요' }
+      ].forEach(function (opt) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'grade-btn';
+        btn.setAttribute('data-grade', opt.key);
+        btn.setAttribute('aria-pressed', 'false');
+        var glyph = document.createElement('span');
+        glyph.className = 'grade-glyph';
+        var svg = createMarkSvg(opt.key);
+        if (svg) glyph.appendChild(svg);
+        btn.append(glyph, document.createTextNode(opt.text));
+        grade.appendChild(btn);
+      });
       answer.appendChild(grade);
 
       grade.addEventListener('click', function (e) {
@@ -263,7 +308,9 @@
         card.setAttribute('data-grade', g);
         var mark = card.querySelector('.mark');
         if (mark) {
-          mark.innerHTML = g ? MARKS[g] : '';
+          var markSvg = g ? createMarkSvg(g) : null;
+          if (markSvg) mark.replaceChildren(markSvg);
+          else mark.replaceChildren();
           mark.classList.toggle('draw', !!(animate && changedQ === q && g));
         }
         var st = card.querySelector('[data-status]');

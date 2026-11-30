@@ -20,8 +20,8 @@
 <link rel="icon" href="icons/icon-192.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.svg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&amp;text=%ED%95%A8%EC%A0%95%EB%8B%B5&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2.0.5/fonts/variable/woff2/SUIT-Variable.css" integrity="sha384-pHEDKB8KMOpnOqEjHZEW9SNi5EPKbCfvJgnPn+CNVZJFwvog5R8rd9K86GRnw4cw" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&amp;text=%ED%95%A8%EC%A0%95%EB%8B%B5&amp;display=swap" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-deck="db" data-group="data">
@@ -300,11 +300,11 @@
   </div>
   <div class="question-body">
     <p class="q-text">다음은 비정규화 테이블에서 발생하는 이상현상이다. 각 설명에 해당하는 이상현상의 이름을 쓰시오.</p>
-    <table style="width:100%; border-collapse:collapse; margin:1rem 0;">
-      <tr style="background:var(--bg-tertiary);"><th style="border:1px solid var(--border); padding:8px;">학번</th><th style="border:1px solid var(--border); padding:8px;">이름</th><th style="border:1px solid var(--border); padding:8px;">과목</th><th style="border:1px solid var(--border); padding:8px;">교수</th></tr>
-      <tr><td style="border:1px solid var(--border); padding:8px;">100</td><td style="border:1px solid var(--border); padding:8px;">김철수</td><td style="border:1px solid var(--border); padding:8px;">DB</td><td style="border:1px solid var(--border); padding:8px;">이교수</td></tr>
-      <tr><td style="border:1px solid var(--border); padding:8px;">100</td><td style="border:1px solid var(--border); padding:8px;">김철수</td><td style="border:1px solid var(--border); padding:8px;">OS</td><td style="border:1px solid var(--border); padding:8px;">박교수</td></tr>
-      <tr><td style="border:1px solid var(--border); padding:8px;">200</td><td style="border:1px solid var(--border); padding:8px;">이영희</td><td style="border:1px solid var(--border); padding:8px;">DB</td><td style="border:1px solid var(--border); padding:8px;">이교수</td></tr>
+    <table class="data-table">
+      <tr><th>학번</th><th>이름</th><th>과목</th><th>교수</th></tr>
+      <tr><td>100</td><td>김철수</td><td>DB</td><td>이교수</td></tr>
+      <tr><td>100</td><td>김철수</td><td>OS</td><td>박교수</td></tr>
+      <tr><td>200</td><td>이영희</td><td>DB</td><td>이교수</td></tr>
     </table>
     <p><strong>(1)</strong> 학번 200 이영희의 'DB' 수강 정보를 삭제하면, 이영희의 학생 정보(이름)까지 함께 사라진다. → ( &nbsp; &nbsp; ) 이상</p>
     <p><strong>(2)</strong> 새 학생 '박지민'을 등록하려면 아직 수강 과목이 없어 NULL이 발생한다. → ( &nbsp; &nbsp; ) 이상</p>

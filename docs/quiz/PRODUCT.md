@@ -24,13 +24,15 @@ Every problem is written in the practical exam's own format (write the output, c
 
 ## Operating Context
 
-- Paper-style self-check: read the problem, work it out by hand, then reveal the answer. There is no auto-grading of free text.
-- Progress lives only in the browser (localStorage). No accounts, no server.
+- Self-check: read the problem, write an answer, reveal the official one, grade it. The page says whether the written answer equals the official one; the candidate always decides the grade.
+- Timed mock exam (`exam.html`): the fixed 20-question paper or 20 drawn from the other 11 subjects, 60 or 150 minutes. Answers stay hidden until submission. Exact matches count as right, blanks as wrong, the rest is graded by the candidate.
+- 오답 노트 (`review.html`): every question marked wrong, from all subjects, in one list.
+- Grades, written answers and exam scores live only in the browser (localStorage). No accounts, no server.
 - Static HTML/CSS/JS in `docs/quiz`, deployed to Vercel project `quiz`.
 
 ## Capabilities and Constraints
 
-- 13 static pages: `index.html` hub + 12 subject pages. Shared `style.css`, `sw.js`, `manifest.json`.
+- 15 static pages: `index.html` hub, 12 subject pages, `exam.html`, `review.html`. Shared `style.css`, `js/` (ES modules), `sw.js`, `manifest.json`. See `README.md` for the code layout.
 - Problems are hand-authored HTML (`.question-card` with `<details>` answer). Content and meaning must be preserved.
 - No build step, no framework, no backend. No analytics or tracking.
 - Offline support via service worker must keep working.
@@ -43,6 +45,7 @@ Every problem is written in the practical exam's own format (write the output, c
 ## Evidence on Hand
 
 - 130 authored problems with answers, traces and trap notes in the subject pages.
+- `npm run verify:answers` runs the code of all 38 program-output questions and compares it with the printed answers.
 - Six study tips on the hub page.
 - No testimonials, pass rates, user counts or official affiliation. Do not invent them. The site is not affiliated with 한국산업인력공단 / Q-Net.
 

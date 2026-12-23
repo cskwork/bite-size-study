@@ -3,16 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>UML/디자인패턴 기출 문제 | 정보처리기사 실기 퀴즈</title>
+<title>UML/디자인패턴 연습 문제 | 정보처리기사 실기 퀴즈</title>
 <meta name="theme-color" content="#e4e8ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#11141a" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="UML/디자인패턴 기출 문제 — 정보처리기사 실기 대비 문제를 풀고, 정답과 풀이를 확인하고, 스스로 채점해 틀린 문제만 다시 보세요.">
-<meta property="og:title" content="UML/디자인패턴 기출 문제 | 정보처리기사 실기 퀴즈">
-<meta property="og:description" content="UML/디자인패턴 기출 문제 — 정보처리기사 실기 대비 문제를 풀고, 정답과 풀이를 확인하고, 스스로 채점해 틀린 문제만 다시 보세요.">
+<meta name="description" content="UML/디자인패턴 연습 문제 — 정보처리기사 실기 대비 문제를 풀고, 정답과 풀이를 확인하고, 스스로 채점해 틀린 문제만 다시 보세요.">
+<meta property="og:title" content="UML/디자인패턴 연습 문제 | 정보처리기사 실기 퀴즈">
+<meta property="og:description" content="UML/디자인패턴 연습 문제 — 정보처리기사 실기 대비 문제를 풀고, 정답과 풀이를 확인하고, 스스로 채점해 틀린 문제만 다시 보세요.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://quiz-sigma-wine.vercel.app/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="실기퀴즈">
@@ -24,7 +25,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&amp;text=%ED%95%A8%EC%A0%95%EB%8B%B5&amp;display=swap" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-deck="uml" data-group="theory">
+<body data-page="deck" data-deck="uml" data-group="theory">
 
 <header class="topbar">
   <div class="topbar-inner">
@@ -45,6 +46,7 @@
     <a href="uml.html" data-group="theory" aria-current="page">UML</a>
     <a href="newtech.html" data-group="new">신기술</a>
     <a href="integration.html" data-group="exam">모의고사</a>
+    <a href="review.html">오답 노트</a>
   </nav>
 </header>
 
@@ -67,7 +69,7 @@
 <div class="page-header deck-cover">
   <span class="ring" aria-hidden="true"></span>
   <h1>UML / 디자인패턴 문제</h1>
-  <p class="subtitle">정보처리기사 실기 기출 유형 10선 — UML 다이어그램, GoF 패턴, SOLID 원칙</p>
+  <p class="subtitle">정보처리기사 실기 유형 10선 — UML 다이어그램, GoF 패턴, SOLID 원칙</p>
   <span class="badge badge-red">UML</span>
   <span class="badge badge-purple">GoF 패턴</span>
   <span class="badge badge-blue">생성 패턴</span>
@@ -76,7 +78,8 @@
 </div>
 
 <!-- CONCEPT GRID -->
-<h2 class="visually-hidden">핵심 개념</h2>
+<details class="concepts">
+<summary>핵심 개념 10개 먼저 보기</summary>
 <div class="concept-grid">
   <div class="concept-card">
     <h3>UML 다이어그램</h3>
@@ -119,6 +122,7 @@
     <p>비즈니스 프로세스 흐름 (fork, join, decision)</p>
   </div>
 </div>
+</details>
 
 <!-- ========== 문제 1 ========== -->
 <div class="question-card" id="q-1" data-q="1">
@@ -135,7 +139,7 @@
   <details>
     <summary>정답 및 해설 보기</summary>
     <div class="answer-content">
-      <div class="answer-value">아래 해설 참조</div>
+      <div class="answer-value">구조: 클래스, 객체, 컴포넌트, 배치, 복합구조, 패키지, 프로파일<br>행위: 유스케이스, 활동, 상태 머신, 시퀀스, 커뮤니케이션, 상호작용 개요, 타이밍</div>
       <div class="explanation">
 <pre><code>┌─── UML 2.0 다이어그램 (14가지) ───────────────┐
 │                                                │
@@ -191,7 +195,7 @@
   <details>
     <summary>정답 및 해설 보기</summary>
     <div class="answer-content">
-      <div class="answer-value">아래 해설 참조</div>
+      <div class="answer-value">(1) 연관: 실선 화살표, 학생 → 수강과목<br>(2) 집합: 빈 마름모와 실선, 팀 ◇─ 선수<br>(3) 합성: 채운 마름모와 실선, 건물 ◆─ 방<br>(4) 의존: 점선 화살표, 자동차 → 주유소<br>(5) 일반화: 실선과 빈 삼각형, 고양이 ─▷ 동물<br>(6) 실체화: 점선과 빈 삼각형, ArrayList ▷ List</div>
       <div class="explanation">
 <pre><code>┌─── 클래스 다이어그램 관계 ────────────────────────┐
 │                                                    │
@@ -266,7 +270,7 @@
   <details>
     <summary>정답 및 해설 보기</summary>
     <div class="answer-content">
-      <div class="answer-value">(가) &lt;&lt;include&gt;&gt; (나) &lt;&lt;extend&gt;&gt; (다) &lt;&lt;include&gt;&gt;</div>
+      <div class="answer-value">(가) &lt;&lt;include&gt;&gt; (나) &lt;&lt;extend&gt;&gt; (다) &lt;&lt;include&gt;&gt;<br>차이: include는 기본 유스케이스를 실행할 때 반드시 함께 실행되고, extend는 특정 조건에서만 선택적으로 실행된다.</div>
       <div class="explanation">
 <pre><code>┌─── include vs extend ──────────────────────────┐
 │                                                  │
@@ -667,7 +671,7 @@ D - ( ? )</code></pre>
   <details>
     <summary>정답 및 해설 보기</summary>
     <div class="answer-content">
-      <div class="answer-value">아래 해설 참조</div>
+      <div class="answer-value">S - 단일 책임 원칙(Single Responsibility Principle)<br>O - 개방-폐쇄 원칙(Open/Closed Principle)<br>L - 리스코프 치환 원칙(Liskov Substitution Principle)<br>I - 인터페이스 분리 원칙(Interface Segregation Principle)<br>D - 의존 역전 원칙(Dependency Inversion Principle)</div>
       <div class="explanation">
 <pre><code>┌─── SOLID 원칙 ───────────────────────────────────┐
 │                                                    │
@@ -807,6 +811,6 @@ D - ( ? )</code></pre>
   정보처리기사 실기 대비 학습 자료 | UML / 디자인패턴 문제 10선
 </footer>
 
-<script src="quiz.js" defer></script>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>

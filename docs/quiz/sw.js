@@ -1,13 +1,31 @@
 /* Offline cache for 실기퀴즈.
  * Pages, CSS and JS are network-first so a new deploy reaches returning
- * visitors on their next online visit; images and fonts are cache-first.
+ * visitors on their next online visit; images are cache-first.
+ * Web fonts are left to the browser: a fetch() from here to another origin is
+ * blocked by connect-src 'self', which used to break the fonts on return visits.
  */
-const CACHE_NAME = 'eip-quiz-v3';
+const CACHE_NAME = 'eip-quiz-v4';
 const PRECACHE = [
   './',
   './index.html',
   './style.css',
-  './quiz.js',
+  './js/app.js',
+  './js/catalog.js',
+  './js/progress.js',
+  './js/answer.js',
+  './js/exam.js',
+  './js/storage.js',
+  './js/questions.js',
+  './js/ui/dom.js',
+  './js/ui/notice.js',
+  './js/ui/nav.js',
+  './js/ui/mark.js',
+  './js/ui/card.js',
+  './js/ui/empty.js',
+  './js/pages/hub.js',
+  './js/pages/deck.js',
+  './js/pages/review.js',
+  './js/pages/exam.js',
   './java.html',
   './python.html',
   './c.html',
@@ -20,6 +38,8 @@ const PRECACHE = [
   './uml.html',
   './newtech.html',
   './integration.html',
+  './exam.html',
+  './review.html',
   './img/hero-decks.webp',
   './img/empty-ring.webp',
   './icons/icon-192.svg',
@@ -41,7 +61,6 @@ self.addEventListener('activate', (event) => {
 
 function isFreshFirst(request) {
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return false;
   return request.mode === 'navigate' || /\.(html|css|js)$/.test(url.pathname) || url.pathname.endsWith('/');
 }
 
@@ -66,7 +85,7 @@ async function cacheFirst(request) {
   const cached = await caches.match(request);
   if (cached) return cached;
   const response = await fetch(request);
-  if (response.ok || response.type === 'opaque') {
+  if (response.ok) {
     const cache = await caches.open(CACHE_NAME);
     cache.put(request, response.clone());
   }
@@ -75,5 +94,6 @@ async function cacheFirst(request) {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  if (new URL(event.request.url).origin !== self.location.origin) return;
   event.respondWith(isFreshFirst(event.request) ? networkFirst(event.request) : cacheFirst(event.request));
 });

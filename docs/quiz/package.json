@@ -1,0 +1,11 @@
+{
+  "name": "eip-quiz",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "python3 -m http.server 4340 --bind 127.0.0.1",
+    "test": "node --test \"tests/*.test.js\"",
+    "verify:answers": "node tests/verify-answers.js"
+  }
+}

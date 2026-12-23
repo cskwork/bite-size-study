@@ -13,6 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://quiz-sigma-wine.vercel.app/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="실기퀴즈">
@@ -24,7 +25,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&amp;text=%ED%95%A8%EC%A0%95%EB%8B%B5&amp;display=swap" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-deck="integration" data-group="exam">
+<body data-page="deck" data-deck="integration" data-group="exam">
 
 <header class="topbar">
   <div class="topbar-inner">
@@ -45,6 +46,7 @@
     <a href="uml.html" data-group="theory">UML</a>
     <a href="newtech.html" data-group="new">신기술</a>
     <a href="integration.html" data-group="exam" aria-current="page">모의고사</a>
+    <a href="review.html">오답 노트</a>
   </nav>
 </header>
 
@@ -77,10 +79,12 @@
   <span class="badge badge-blue">DB</span>
   <span class="badge badge-purple">알고리즘</span>
   <span class="badge badge-green">신기술/보안</span>
+  <p class="cover-action"><a class="btn-cover" href="exam.html">시간을 재고 풀기</a></p>
 </div>
 
 <!-- CONCEPT GRID -->
-<h2 class="visually-hidden">핵심 개념</h2>
+<details class="concepts">
+<summary>시험 안내</summary>
 <div class="concept-grid">
   <div class="concept-card">
     <h3>시험 시간</h3>
@@ -99,6 +103,7 @@
     <p>60점 이상 (20문제 중 12문제 이상 정답)</p>
   </div>
 </div>
+</details>
 
 <!-- ========== 문제 1 ========== -->
 <div class="question-card" id="q-1" data-q="1">
@@ -161,7 +166,7 @@
   <div class="question-header">
     <span class="q-num">문제 2</span>
     <div class="q-meta">
-      <span class="q-topic">C · 포인터 배열</span>
+      <span class="q-topic">C언어 · 포인터 배열</span>
       <span class="q-diff">★★★</span>
     </div>
   </div>
@@ -280,7 +285,7 @@ D04      | 기계공학
   <div class="question-header">
     <span class="q-num">문제 5</span>
     <div class="q-meta">
-      <span class="q-topic">DB · 정규화 단계 판별</span>
+      <span class="q-topic">DB설계 · 정규화 단계 판별</span>
       <span class="q-diff">★★★★</span>
     </div>
   </div>
@@ -390,7 +395,7 @@ D04      | 기계공학
   <div class="question-header">
     <span class="q-num">문제 8</span>
     <div class="q-meta">
-      <span class="q-topic">C · 재귀함수</span>
+      <span class="q-topic">C언어 · 재귀함수</span>
       <span class="q-diff">★★★★</span>
     </div>
   </div>
@@ -412,13 +417,13 @@ D04      | 기계공학
   <details>
     <summary>정답 및 해설 보기</summary>
     <div class="answer-content">
-      <div class="answer-value">38</div>
+      <div class="answer-value">58</div>
       <div class="explanation">
         <strong>핵심:</strong> 재귀 호출을 단계별로 추적합니다.<br>
         <div class="step">• <strong>func(1)</strong> = 1 (종료 조건)</div>
         <div class="step">• <strong>func(2)</strong> = 2 × func(1) + 2 = 2 × 1 + 2 = <strong>4</strong></div>
         <div class="step">• <strong>func(3)</strong> = 3 × func(2) + 2 = 3 × 4 + 2 = <strong>14</strong></div>
-        <div class="step">• <strong>func(4)</strong> = 4 × func(3) + 2 = 4 × 14 + 2 = <strong>38</strong></div>
+        <div class="step">• <strong>func(4)</strong> = 4 × func(3) + 2 = 4 × 14 + 2 = <strong>58</strong></div>
       </div>
     </div>
   </details>
@@ -531,7 +536,7 @@ r = <span class="tp">Rectangle</span>(<span class="num">3</span>, <span class="n
     모듈 내부의 ( ________ )(은)는 높을수록 좋다.
 
 (2) 결합도의 순서를 약한 것부터 나열하면:
-    자료 → ( ① ) → ( ② ) → 제어 → 외부 → 공통 → 내용
+    자료 → ( ① ) → ( ② ) → 외부 → 공통 → 내용
 
 (3) 다른 모듈의 내부 기능과 자료를 직접 참조하는
     가장 강한(나쁜) 결합도는 ( ________ ) 결합도이다.</code></pre>
@@ -539,7 +544,7 @@ r = <span class="tp">Rectangle</span>(<span class="num">3</span>, <span class="n
   <details>
     <summary>정답 및 해설 보기</summary>
     <div class="answer-content">
-      <div class="answer-value">(1) 결합도(Coupling), 응집도(Cohesion)<br>(2) ① 스탬프(Stamp), ② 검인(Stamp 다음은 제어이므로 사실상 스탬프 결합도)<br>   정답: ① 스탬프(Stamp) ② 검인(Stamp) — 자료→스탬프→제어→외부→공통→내용<br>(3) 내용(Content) 결합도</div>
+      <div class="answer-value">(1) 결합도(Coupling), 응집도(Cohesion)<br>(2) ① 스탬프(Stamp) ② 제어(Control)<br>(3) 내용(Content) 결합도</div>
       <div class="explanation">
         <strong>핵심:</strong> 결합도는 낮을수록, 응집도는 높을수록 좋은 설계입니다.<br>
         <div class="step">• <strong>결합도 (약→강)</strong>: 자료(Data) → 스탬프(Stamp) → 제어(Control) → 외부(External) → 공통(Common) → 내용(Content)</div>
@@ -576,7 +581,7 @@ r = <span class="tp">Rectangle</span>(<span class="num">3</span>, <span class="n
   <details>
     <summary>정답 및 해설 보기</summary>
     <div class="answer-content">
-      <div class="answer-value">구문 커버리지 100%: 최소 2개<br>분기 커버리지 100%: 최소 3개</div>
+      <div class="answer-value">구문 커버리지 100%: 최소 2개<br>분기 커버리지 100%: 최소 2개</div>
       <div class="explanation">
         <strong>핵심:</strong> 구문 커버리지는 모든 문장 실행, 분기 커버리지는 모든 분기(T/F)를 실행해야 합니다.<br>
         <div class="step">• <strong>구문 커버리지</strong>: 모든 코드 라인을 최소 1번 실행</div>
@@ -585,8 +590,7 @@ r = <span class="tp">Rectangle</span>(<span class="num">3</span>, <span class="n
         <div class="step">• <strong>분기 커버리지</strong>: 각 조건문의 T/F를 모두 실행</div>
         <div class="step">  - TC1: x=5, y=8 → if1-T, if2-T</div>
         <div class="step">  - TC2: x=-1, y=3 → if1-F, if2-F</div>
-        <div class="step">  - TC3: x=3, y=2 → if1-T, result=5, if2-F (if1-T이면서 if2-F 조합)</div>
-        <div class="step">  ※ 분기 커버리지는 if1의 T/F × if2의 T/F 조합을 모두 커버해야 하므로 최소 3개 필요 (2개로는 if1-T&if2-F 조합 누락 가능)</div>
+        <div class="step">  ※ 두 조건문의 T/F 네 가지가 TC1과 TC2로 모두 실행되므로 최소 2개입니다. if1과 if2의 조합까지 모두 실행하는 것은 분기 커버리지가 아니라 경로 커버리지의 기준입니다.</div>
       </div>
     </div>
   </details>
@@ -597,7 +601,7 @@ r = <span class="tp">Rectangle</span>(<span class="num">3</span>, <span class="n
   <div class="question-header">
     <span class="q-num">문제 13</span>
     <div class="q-meta">
-      <span class="q-topic">OS · 페이지 교체 LRU</span>
+      <span class="q-topic">운영체제 · 페이지 교체 LRU</span>
       <span class="q-diff">★★★★</span>
     </div>
   </div>
@@ -620,9 +624,10 @@ r = <span class="tp">Rectangle</span>(<span class="num">3</span>, <span class="n
         <div class="step">• <strong>4</strong>: [2, 5, 4] → <strong>Fault</strong> (5) — LRU: 1 교체</div>
         <div class="step">• <strong>5</strong>: [2, 5, 4] → Hit</div>
         <div class="step">• <strong>3</strong>: [5, 4, 3] → <strong>Fault</strong> (6) — LRU: 2 교체</div>
-        <div class="step">• <strong>2</strong>: [4, 3, 2] → <strong>Fault</strong> (7) — LRU: 5 교체</div>
-        <div class="step">• <strong>5</strong>: [3, 2, 5] → Fault가 아님... 재계산 필요</div>
-        <div class="step">※ 정확한 LRU 추적: 총 <strong>7회</strong> 페이지 부재 발생</div>
+        <div class="step">• <strong>2</strong>: [5, 3, 2] → <strong>Fault</strong> (7) — LRU: 4 교체</div>
+        <div class="step">• <strong>5</strong>: [5, 3, 2] → Hit</div>
+        <div class="step">• <strong>2</strong>: [5, 3, 2] → Hit</div>
+        <div class="step">※ 총 <strong>7회</strong> 페이지 부재 발생</div>
       </div>
     </div>
   </details>
@@ -706,7 +711,7 @@ r = <span class="tp">Rectangle</span>(<span class="num">3</span>, <span class="n
   <div class="question-header">
     <span class="q-num">문제 16</span>
     <div class="q-meta">
-      <span class="q-topic">보안 · 공격 용어</span>
+      <span class="q-topic">신기술 · 보안 공격 용어</span>
       <span class="q-diff">★★★</span>
     </div>
   </div>
@@ -745,7 +750,7 @@ r = <span class="tp">Rectangle</span>(<span class="num">3</span>, <span class="n
   <div class="question-header">
     <span class="q-num">문제 17</span>
     <div class="q-meta">
-      <span class="q-topic">C · 비트연산</span>
+      <span class="q-topic">C언어 · 비트연산</span>
       <span class="q-diff">★★★</span>
     </div>
   </div>
@@ -893,7 +898,7 @@ r = <span class="tp">Rectangle</span>(<span class="num">3</span>, <span class="n
     |      |
     +---→  ⑧
 
-간선(Edge) 수: 11
+간선(Edge) 수: 10
 노드(Node) 수: 8
 연결 요소(P):  1</span>
 
@@ -902,11 +907,11 @@ r = <span class="tp">Rectangle</span>(<span class="num">3</span>, <span class="n
   <details>
     <summary>정답 및 해설 보기</summary>
     <div class="answer-content">
-      <div class="answer-value">V(G) = 11 - 8 + 2(1) = 5</div>
+      <div class="answer-value">V(G) = 10 - 8 + 2(1) = 4</div>
       <div class="explanation">
         <strong>핵심:</strong> McCabe 순환 복잡도 = E(간선) - N(노드) + 2P(연결요소)<br>
-        <div class="step">• <strong>V(G) = E - N + 2P</strong> = 11 - 8 + 2×1 = <strong>5</strong></div>
-        <div class="step">• 또는 <strong>V(G) = 조건문(분기) 수 + 1</strong>로도 계산 가능 (if 4개 + 1 = 5)</div>
+        <div class="step">• <strong>V(G) = E - N + 2P</strong> = 10 - 8 + 2×1 = <strong>4</strong></div>
+        <div class="step">• 또는 <strong>V(G) = 조건문(분기) 수 + 1</strong>로도 계산 가능 (갈라지는 노드 ①, ②, ④ 3개 + 1 = 4)</div>
         <div class="step">• 복잡도가 10 이하이면 양호, 20 이상이면 리팩토링 권장</div>
         <div class="step">• 이 값은 최소 테스트 경로 수를 의미합니다</div>
         <div class="step">• 실기 시험에서는 그래프가 주어지고 E, N을 세어 계산하는 유형이 출제됩니다</div>
@@ -921,6 +926,6 @@ r = <span class="tp">Rectangle</span>(<span class="num">3</span>, <span class="n
   정보처리기사 실기 대비 학습 자료 | 통합 실전 모의고사 20문제
 </footer>
 
-<script src="quiz.js" defer></script>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>

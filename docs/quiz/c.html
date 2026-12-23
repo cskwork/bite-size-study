@@ -3,16 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>C언어 기출 문제 | 정보처리기사 실기 퀴즈</title>
+<title>C언어 연습 문제 | 정보처리기사 실기 퀴즈</title>
 <meta name="theme-color" content="#e4e8ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#11141a" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="C언어 기출 문제 — 정보처리기사 실기 대비 문제를 풀고, 정답과 풀이를 확인하고, 스스로 채점해 틀린 문제만 다시 보세요.">
-<meta property="og:title" content="C언어 기출 문제 | 정보처리기사 실기 퀴즈">
-<meta property="og:description" content="C언어 기출 문제 — 정보처리기사 실기 대비 문제를 풀고, 정답과 풀이를 확인하고, 스스로 채점해 틀린 문제만 다시 보세요.">
+<meta name="description" content="C언어 연습 문제 — 정보처리기사 실기 대비 문제를 풀고, 정답과 풀이를 확인하고, 스스로 채점해 틀린 문제만 다시 보세요.">
+<meta property="og:title" content="C언어 연습 문제 | 정보처리기사 실기 퀴즈">
+<meta property="og:description" content="C언어 연습 문제 — 정보처리기사 실기 대비 문제를 풀고, 정답과 풀이를 확인하고, 스스로 채점해 틀린 문제만 다시 보세요.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://quiz-sigma-wine.vercel.app/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="실기퀴즈">
@@ -24,7 +25,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&amp;text=%ED%95%A8%EC%A0%95%EB%8B%B5&amp;display=swap" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-deck="c" data-group="code">
+<body data-page="deck" data-deck="c" data-group="code">
 
 <header class="topbar">
   <div class="topbar-inner">
@@ -45,6 +46,7 @@
     <a href="uml.html" data-group="theory">UML</a>
     <a href="newtech.html" data-group="new">신기술</a>
     <a href="integration.html" data-group="exam">모의고사</a>
+    <a href="review.html">오답 노트</a>
   </nav>
 </header>
 
@@ -67,7 +69,7 @@
 <div class="page-header deck-cover">
   <span class="ring" aria-hidden="true"></span>
   <h1>C언어 코드 예측 문제</h1>
-  <p class="subtitle">정보처리기사 실기 기출 유형 10선 — 포인터, 재귀, 비트연산 완벽 대비</p>
+  <p class="subtitle">정보처리기사 실기 유형 10선 — 포인터, 재귀, 비트연산 완벽 대비</p>
   <span class="badge badge-red">포인터</span>
   <span class="badge badge-purple">재귀함수</span>
   <span class="badge badge-blue">구조체</span>
@@ -76,7 +78,8 @@
 </div>
 
 <!-- CONCEPT GRID -->
-<h2 class="visually-hidden">핵심 개념</h2>
+<details class="concepts">
+<summary>핵심 개념 10개 먼저 보기</summary>
 <div class="concept-grid">
   <div class="concept-card">
     <h3>포인터와 배열</h3>
@@ -119,6 +122,7 @@
     <p>값 전달 vs 주소 전달(포인터), 원본 변경 여부</p>
   </div>
 </div>
+</details>
 
 <!-- ========== 문제 1 ========== -->
 <div class="question-card" id="q-1" data-q="1">
@@ -291,14 +295,13 @@
   <details>
     <summary>정답 및 해설 보기</summary>
     <div class="answer-content">
-      <div class="answer-value">1 2 1 3 1 4 1 2 1 </div>
+      <div class="answer-value">1 2 3 1 4 1 2 </div>
       <div class="explanation">
         <strong>핵심:</strong> 이진 재귀 호출은 트리 구조로 추적합니다.<br>
-        <div class="step">• func(4): func(3) → print 4 → func(2)</div>
-        <div class="step">• func(3): func(2) → print 3 → func(1)</div>
-        <div class="step">• func(2): func(1) → print 2 → func(0)</div>
-        <div class="step">• func(1): func(0) → print 1 → func(-1)</div>
-        <div class="step">• 전체 순서: 1 2 1 3 1 4 1 2 1</div>
+        <div class="step">• func(1): func(0) → print 1 → func(-1) = "1"</div>
+        <div class="step">• func(2): func(1) → print 2 → func(0) = "1 2"</div>
+        <div class="step">• func(3): func(2) → print 3 → func(1) = "1 2 3 1"</div>
+        <div class="step">• func(4): func(3) → print 4 → func(2) = "1 2 3 1 4 1 2"</div>
         <div class="trap">재귀 호출이 printf 앞뒤로 있으면 출력 순서가 복잡해집니다. 트리를 그려서 추적하세요.</div>
       </div>
     </div>
@@ -607,6 +610,6 @@
   정보처리기사 실기 대비 학습 자료 | C언어 코드 예측 문제 10선
 </footer>
 
-<script src="quiz.js" defer></script>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>

@@ -3,16 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>알고리즘 기출 문제 | 정보처리기사 실기 퀴즈</title>
+<title>알고리즘 연습 문제 | 정보처리기사 실기 퀴즈</title>
 <meta name="theme-color" content="#e4e8ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#11141a" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="알고리즘 기출 문제 — 정보처리기사 실기 대비 문제를 풀고, 정답과 풀이를 확인하고, 스스로 채점해 틀린 문제만 다시 보세요.">
-<meta property="og:title" content="알고리즘 기출 문제 | 정보처리기사 실기 퀴즈">
-<meta property="og:description" content="알고리즘 기출 문제 — 정보처리기사 실기 대비 문제를 풀고, 정답과 풀이를 확인하고, 스스로 채점해 틀린 문제만 다시 보세요.">
+<meta name="description" content="알고리즘 연습 문제 — 정보처리기사 실기 대비 문제를 풀고, 정답과 풀이를 확인하고, 스스로 채점해 틀린 문제만 다시 보세요.">
+<meta property="og:title" content="알고리즘 연습 문제 | 정보처리기사 실기 퀴즈">
+<meta property="og:description" content="알고리즘 연습 문제 — 정보처리기사 실기 대비 문제를 풀고, 정답과 풀이를 확인하고, 스스로 채점해 틀린 문제만 다시 보세요.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://quiz-sigma-wine.vercel.app/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="실기퀴즈">
@@ -24,7 +25,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&amp;text=%ED%95%A8%EC%A0%95%EB%8B%B5&amp;display=swap" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-deck="algorithm" data-group="code">
+<body data-page="deck" data-deck="algorithm" data-group="code">
 
 <header class="topbar">
   <div class="topbar-inner">
@@ -45,6 +46,7 @@
     <a href="uml.html" data-group="theory">UML</a>
     <a href="newtech.html" data-group="new">신기술</a>
     <a href="integration.html" data-group="exam">모의고사</a>
+    <a href="review.html">오답 노트</a>
   </nav>
 </header>
 
@@ -67,7 +69,7 @@
 <div class="page-header deck-cover">
   <span class="ring" aria-hidden="true"></span>
   <h1>알고리즘 문제</h1>
-  <p class="subtitle">정보처리기사 실기 기출 유형 10선 — 정렬, 탐색, 자료구조, 그래프 알고리즘</p>
+  <p class="subtitle">정보처리기사 실기 유형 10선 — 정렬, 탐색, 자료구조, 그래프 알고리즘</p>
   <span class="badge badge-red">정렬</span>
   <span class="badge badge-purple">탐색</span>
   <span class="badge badge-blue">자료구조</span>
@@ -76,7 +78,8 @@
 </div>
 
 <!-- CONCEPT GRID -->
-<h2 class="visually-hidden">핵심 개념</h2>
+<details class="concepts">
+<summary>핵심 개념 10개 먼저 보기</summary>
 <div class="concept-grid">
   <div class="concept-card">
     <h3>버블 정렬</h3>
@@ -119,6 +122,7 @@
     <p>시간/공간 복잡도 점근 표기법</p>
   </div>
 </div>
+</details>
 
 <!-- ========== 문제 1 ========== -->
 <div class="question-card" id="q-1" data-q="1">
@@ -179,7 +183,7 @@
   <details>
     <summary>정답 및 해설 보기</summary>
     <div class="answer-content">
-      <div class="answer-value">11, 12, 22, 64, 25</div>
+      <div class="answer-value">11, 12, 22, 25, 64</div>
       <div class="explanation">
         <strong>핵심:</strong> 선택 정렬은 남은 원소 중 최솟값을 찾아 현재 위치와 교환합니다.<br><br>
 <pre><code>┌──────────────────────────────────────────────────┐
@@ -259,7 +263,7 @@
   <details>
     <summary>정답 및 해설 보기</summary>
     <div class="answer-content">
-      <div class="answer-value">비교 횟수: 3회, mid 순서: 12 → 38 → 23</div>
+      <div class="answer-value">비교 횟수: 3회, mid 순서: 16 → 56 → 23</div>
       <div class="explanation">
         <strong>핵심:</strong> 이진 탐색은 중간값과 비교하여 탐색 범위를 절반으로 줄입니다.<br><br>
 <pre><code>┌───────────────────────────────────────────────┐
@@ -302,7 +306,7 @@
   <details>
     <summary>정답 및 해설 보기</summary>
     <div class="answer-content">
-      <div class="answer-value">아래 해설 참조</div>
+      <div class="answer-value">(1) 선형 탐사: 0번부터 7, 14, 21, 3, 8 (5번과 6번은 빈 슬롯)<br>(2) 체이닝: 0번 7 → 14 → 21, 1번 8, 3번 3 (나머지는 빈 슬롯)</div>
       <div class="explanation">
         <strong>해시값 계산:</strong><br>
 <pre><code>h(7)  = 7 mod 7  = 0
@@ -634,6 +638,6 @@ O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²) &lt; O(2ⁿ) &lt; O(n!)
   정보처리기사 실기 대비 학습 자료 | 알고리즘 문제 10선
 </footer>
 
-<script src="quiz.js" defer></script>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>

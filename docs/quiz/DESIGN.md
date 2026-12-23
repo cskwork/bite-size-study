@@ -181,7 +181,7 @@ A cool desk-laminate neutral field, white card stock, ballpoint ink, one grading
 
 ## Layout
 
-Single reading column of 880px for subject pages; 1200px container for the hub. The top bar holds the brand and a horizontally scrolling deck nav (desktop) or a two-column menu (≤768px). A sticky deck bar sits under it with the tally, the 전체 / 안 푼 문제 / 틀린 문제 filter and 기록 지우기; on phones the tally slots hide and the filter spans the width.
+Single reading column of 880px for subject pages; 1200px container for the hub. The top bar holds the brand and a horizontally scrolling deck nav (desktop) or a two-column menu (≤768px). A sticky deck bar sits under it with the tally, the 전체 / 안 푼 문제 / 틀린 문제 filter and 기록 지우기; on phones the tally text scrolls away while the filter and the numbered slots stay. Choosing a filter hides the cover text and the key terms, so the work list starts at once.
 
 The hub opens on the key-art desk band (full-bleed, copy on the left third, image cropped right on phones and placed above the copy), then deck groups in an auto-fill grid (min 245px) with the mock-exam deck spanning the full row, then the ruled study-tips sheet.
 
@@ -216,7 +216,9 @@ Rounded card stock: tags 6px, controls 10px, buttons 12px, cards 14px, hub decks
 ### Cards / Containers
 - **Question card:** white stock, 14px corners, card-rest shadow, punched hole left of the question number, dashed divider under the header, red-pen mark in the right corner once graded.
 - **Answer face:** the deck tint (22% dye over card in light, 11% in dark); the answer sits in a red-outlined box labelled "정답" in pen; "함정" notes sit under a dashed rule.
-- **Key-term sheet:** one white sheet with ruled rows instead of a grid of cards.
+- **Key-term sheet:** one white sheet with ruled rows instead of a grid of cards, folded by default so the first problem is near the top.
+- **Answer sheet:** a labelled "내 답" field in the code face under every problem, 16px so iOS does not zoom.
+- **Exam bar:** remaining time, answered count and submit on one row, 20 numbered slots below. A written slot takes the exam cobalt; the last 10 minutes underline the clock. Red stays reserved for grading.
 
 ### Navigation
 - **Deck nav:** each link carries a small swatch of its subject dye; the current page is an ink-filled pill with `aria-current="page"`. On phones it opens from a 44px toggle as a two-column list and closes on Escape.

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>시간을 재고 푸는 모의고사 | 정보처리기사 실기 퀴즈</title>
+<meta name="theme-color" content="#e4e8ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11141a" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="정보처리기사 실기 모의고사 20문제를 60분 또는 150분 동안 풀고, 제출한 뒤 채점해 점수와 과목별 결과를 확인하세요.">
+<meta property="og:title" content="시간을 재고 푸는 모의고사 | 정보처리기사 실기 퀴즈">
+<meta property="og:description" content="정보처리기사 실기 모의고사 20문제를 60분 또는 150분 동안 풀고, 제출한 뒤 채점해 점수와 과목별 결과를 확인하세요.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://quiz-sigma-wine.vercel.app/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="실기퀴즈">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2.0.5/fonts/variable/woff2/SUIT-Variable.css" integrity="sha384-pHEDKB8KMOpnOqEjHZEW9SNi5EPKbCfvJgnPn+CNVZJFwvog5R8rd9K86GRnw4cw" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&amp;text=%ED%95%A8%EC%A0%95%EB%8B%B5&amp;display=swap" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="exam" data-group="exam" data-exam-state="loading">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand"><span class="brand-ring" aria-hidden="true"></span>실기퀴즈</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="deck-nav" aria-label="과목 메뉴 열기"><span></span><span></span><span></span></button>
+  </div>
+  <nav id="deck-nav" class="deck-nav" aria-label="과목">
+    <a href="index.html">홈</a>
+    <a href="java.html" data-group="code">Java</a>
+    <a href="python.html" data-group="code">Python</a>
+    <a href="c.html" data-group="code">C언어</a>
+    <a href="algorithm.html" data-group="code">알고리즘</a>
+    <a href="sql.html" data-group="data">SQL</a>
+    <a href="db.html" data-group="data">DB설계</a>
+    <a href="network.html" data-group="theory">네트워크</a>
+    <a href="os.html" data-group="theory">운영체제</a>
+    <a href="software-engineering.html" data-group="theory">소프트웨어공학</a>
+    <a href="uml.html" data-group="theory">UML</a>
+    <a href="newtech.html" data-group="new">신기술</a>
+    <a href="integration.html" data-group="exam" aria-current="true">모의고사</a>
+    <a href="review.html">오답 노트</a>
+  </nav>
+</header>
+
+<main>
+<p class="visually-hidden" role="status" data-exam-announce></p>
+<noscript><p class="load-error">모의고사는 JavaScript가 켜져 있어야 볼 수 있습니다.</p></noscript>
+
+<section class="container" data-exam-view="loading">
+  <p class="exam-loading" role="status">시험지를 준비하는 중</p>
+</section>
+
+<section class="container" data-exam-view="error" hidden>
+  <div class="load-error" role="alert">
+    <p>시험지를 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요. 쓰던 답안은 그대로 있습니다.</p>
+    <button type="button" class="chip-button" data-exam-retry>다시 불러오기</button>
+  </div>
+</section>
+
+<section class="container" data-exam-view="start" hidden>
+  <form class="exam-form" data-exam-form>
+    <div class="page-header deck-cover">
+      <span class="ring" aria-hidden="true"></span>
+      <h1 tabindex="-1">시간을 재고 푸는 모의고사</h1>
+      <p class="subtitle">20문제를 풀고 제출한 뒤 채점합니다. 시험이 끝날 때까지 정답은 보이지 않습니다.</p>
+    </div>
+    <div class="exam-options">
+      <fieldset>
+        <legend>시험지</legend>
+        <label><input type="radio" name="kind" value="fixed" checked><span><strong>통합 모의고사</strong>항상 같은 20문제</span></label>
+        <label><input type="radio" name="kind" value="random"><span><strong>무작위 20문제</strong>11개 과목에서 새로 뽑기</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>시험 시간</legend>
+        <label><input type="radio" name="minutes" value="60" checked><span><strong>60분</strong>이 모의고사의 권장 시간</span></label>
+        <label><input type="radio" name="minutes" value="150"><span><strong>150분</strong>실제 실기 시험과 같은 시간</span></label>
+      </fieldset>
+      <p class="exam-rule">시작하면 시간이 멈추지 않습니다. 창을 닫아도 답안은 이 브라우저에 남고, 시간이 끝나면 쓴 데까지 제출됩니다.</p>
+      <button type="submit" class="btn-primary">시험 시작</button>
+    </div>
+  </form>
+  <section class="exam-history" data-exam-history aria-labelledby="history-title" hidden>
+    <h2 id="history-title">지난 점수</h2>
+    <table>
+      <thead><tr><th scope="col">날짜</th><th scope="col">시험지</th><th scope="col">점수</th></tr></thead>
+      <tbody data-exam-history-rows></tbody>
+    </table>
+  </section>
+</section>
+
+<section data-exam-view="running" aria-label="시험" hidden>
+  <div class="exam-bar">
+    <div class="exam-bar-inner">
+      <p class="exam-clock"><span class="exam-clock-label">남은 시간</span> <span role="timer" data-exam-clock></span></p>
+      <p class="exam-answered" data-exam-answered></p>
+      <button type="button" class="chip-button" data-exam-submit>제출하기</button>
+      <div class="exam-strip" role="group" aria-label="문제 번호" data-exam-strip></div>
+    </div>
+  </div>
+  <div class="container">
+    <h1 class="visually-hidden">모의고사 답안 작성</h1>
+    <div data-exam-stage></div>
+    <div class="exam-steps">
+      <button type="button" class="step-button" data-exam-prev>이전 문제</button>
+      <button type="button" class="step-button is-next" data-exam-next>다음 문제</button>
+      <button type="button" class="step-button is-next" data-exam-submit-last hidden>답안 제출하기</button>
+    </div>
+    <p class="exam-quit"><button type="button" class="reset" data-exam-quit>시험 그만두기</button></p>
+  </div>
+</section>
+
+<section class="container" data-exam-view="result" hidden>
+  <div class="score-sheet">
+    <h1 tabindex="-1" data-exam-score-title></h1>
+    <p data-exam-score-text></p>
+    <div class="score-actions">
+      <button type="button" class="btn-primary" data-exam-grade-next>채점할 문제로 가기</button>
+      <a class="btn-primary" href="review.html" data-exam-to-review hidden>오답 노트에서 다시 풀기</a>
+      <button type="button" class="btn-outline" data-exam-again>새 시험 준비하기</button>
+    </div>
+    <table data-exam-subjects hidden>
+      <caption>과목별로 맞힌 문제</caption>
+      <tbody data-exam-subject-rows></tbody>
+    </table>
+    <p class="score-note" data-exam-score-note hidden>한 문제를 5점으로 계산했고, 부분 점수는 반영하지 않았습니다. 채점을 고치면 점수도 바뀝니다.</p>
+  </div>
+  <div data-exam-cards></div>
+</section>
+</main>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

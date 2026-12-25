@@ -247,21 +247,28 @@
   </div>
   <div class="question-body">
     <p class="q-text">다음 두 테이블과 SQL문의 실행 결과로 출력되는 행(row)의 수를 쓰시오.</p>
-<pre><code><span class="cmt">-- 학생 테이블</span>
-학번 | 이름    | 학과코드
-<span class="num">101</span>  | 김철수  | D01
-<span class="num">102</span>  | 이영희  | D02
-<span class="num">103</span>  | 박민수  | D03
-<span class="num">104</span>  | 최지은  | NULL
-
-<span class="cmt">-- 학과 테이블</span>
-학과코드 | 학과명
-D01      | 컴퓨터공학
-D02      | 전자공학
-D04      | 기계공학
-
-<span class="kw">SELECT</span> 학생.이름, 학과.학과명
-<span class="kw">FROM</span> 학생 <span class="kw">LEFT OUTER JOIN</span> 학과
+<p class="table-name">학생 테이블</p>
+<div class="table-wrap">
+<table>
+  <tr><th scope="col">학번</th><th scope="col">이름</th><th scope="col">학과코드</th></tr>
+  <tr><td>101</td><td>김철수</td><td>D01</td></tr>
+  <tr><td>102</td><td>이영희</td><td>D02</td></tr>
+  <tr><td>103</td><td>박민수</td><td>D03</td></tr>
+  <tr><td>104</td><td>최지은</td><td>NULL</td></tr>
+</table>
+</div>
+<p class="table-name">학과 테이블</p>
+<div class="table-wrap">
+<table>
+  <tr><th scope="col">학과코드</th><th scope="col">학과명</th></tr>
+  <tr><td>D01</td><td>컴퓨터공학</td></tr>
+  <tr><td>D02</td><td>전자공학</td></tr>
+  <tr><td>D04</td><td>기계공학</td></tr>
+</table>
+</div>
+<pre><code><span class="kw">SELECT</span> 학생.이름, 학과.학과명
+<span class="kw">FROM</span> 학생
+<span class="kw">LEFT OUTER JOIN</span> 학과
 <span class="kw">ON</span> 학생.학과코드 = 학과.학과코드;</code></pre>
   </div>
   <details>
@@ -291,14 +298,19 @@ D04      | 기계공학
   </div>
   <div class="question-body">
     <p class="q-text">다음 릴레이션은 현재 어떤 정규형까지 만족하는지 쓰시오.</p>
-<pre><code><span class="cmt">-- 수강 릴레이션 (기본키: {학번, 과목코드})</span>
-학번 | 과목코드 | 과목명     | 성적 | 교수명
-<span class="num">101</span>  | CS01     | 자료구조   | A    | 김교수
-<span class="num">101</span>  | CS02     | 알고리즘   | B+   | 이교수
-<span class="num">102</span>  | CS01     | 자료구조   | A+   | 김교수
-
-<span class="cmt">※ 과목코드 → 과목명 (부분 함수 종속 존재)
-※ 과목코드 → 교수명 (부분 함수 종속 존재)</span></code></pre>
+<p class="table-name">수강 릴레이션 (기본키: {학번, 과목코드})</p>
+<div class="table-wrap">
+<table>
+  <tr><th scope="col">학번</th><th scope="col">과목코드</th><th scope="col">과목명</th><th scope="col">성적</th><th scope="col">교수명</th></tr>
+  <tr><td>101</td><td>CS01</td><td>자료구조</td><td>A</td><td>김교수</td></tr>
+  <tr><td>101</td><td>CS02</td><td>알고리즘</td><td>B+</td><td>이교수</td></tr>
+  <tr><td>102</td><td>CS01</td><td>자료구조</td><td>A+</td><td>김교수</td></tr>
+</table>
+</div>
+<ul class="fill-list">
+  <li>과목코드 → 과목명</li>
+  <li>과목코드 → 교수명</li>
+</ul>
   </div>
   <details>
     <summary>정답 및 해설 보기</summary>
@@ -326,15 +338,11 @@ D04      | 기계공학
   </div>
   <div class="question-body">
     <p class="q-text">다음 설명에 해당하는 OSI 7계층의 계층명을 각각 쓰시오.</p>
-<pre><code>(1) 데이터의 암호화·복호화, 압축, 형식 변환을 담당하는 계층
-    → ( ________ )
-
-(2) 라우팅(경로 설정)과 논리적 주소(IP) 지정을 담당하는 계층
-    → ( ________ )
-
-(3) 포트 번호를 이용하여 종단 간(end-to-end)
-    신뢰성 있는 데이터 전송을 담당하는 계층
-    → ( ________ )</code></pre>
+<ul class="fill-list">
+  <li>(1) 데이터의 암호화·복호화, 압축, 형식 변환을 담당하는 계층</li>
+  <li>(2) 라우팅(경로 설정)과 논리적 주소(IP) 지정을 담당하는 계층</li>
+  <li>(3) 포트 번호를 이용하여 종단 간(end-to-end) 신뢰성 있는 데이터 전송을 담당하는 계층</li>
+</ul>
   </div>
   <details>
     <summary>정답 및 해설 보기</summary>
@@ -342,7 +350,7 @@ D04      | 기계공학
       <div class="answer-value">(1) 표현 계층 (Presentation Layer, 6계층)<br>(2) 네트워크 계층 (Network Layer, 3계층)<br>(3) 전송 계층 (Transport Layer, 4계층)</div>
       <div class="explanation">
         <strong>핵심:</strong> OSI 7계층 암기 — 물(1)데(2)네(3)전(4)세(5)표(6)응(7)<br>
-        <div class="step">• <strong>표현 계층(6)</strong>: 데이터 형식 변환, 암호화/복호화, 압축 (JPEG, MPEG, SSL 등)</div>
+        <div class="step">• <strong>표현 계층(6)</strong>: 데이터 형식 변환, 암호화/복호화, 압축 (JPEG, MPEG, SSL/TLS 등)</div>
         <div class="step">• <strong>네트워크 계층(3)</strong>: IP 주소, 라우팅, 패킷 단위 전송 (라우터)</div>
         <div class="step">• <strong>전송 계층(4)</strong>: TCP/UDP, 포트 번호, 세그먼트 단위, 흐름/오류 제어</div>
       </div>
@@ -361,19 +369,11 @@ D04      | 기계공학
   </div>
   <div class="question-body">
     <p class="q-text">다음 설명에 해당하는 디자인 패턴의 이름을 영문으로 쓰시오.</p>
-<pre><code>(1) 객체의 인스턴스가 오직 하나만 생성되도록 보장하고,
-    어디서든 그 인스턴스에 접근할 수 있도록 하는 패턴
-    → ( ________ )
-
-(2) 객체 생성을 서브클래스에게 위임하여,
-    어떤 클래스의 인스턴스를 만들지를 서브클래스가
-    결정하도록 하는 패턴
-    → ( ________ )
-
-(3) 기존 객체의 인터페이스를 변환하여
-    클라이언트가 기대하는 다른 인터페이스로 사용할 수
-    있도록 해주는 구조 패턴
-    → ( ________ )</code></pre>
+<ul class="fill-list">
+  <li>(1) 객체의 인스턴스가 오직 하나만 생성되도록 보장하고, 어디서든 그 인스턴스에 접근할 수 있도록 하는 패턴</li>
+  <li>(2) 객체 생성을 서브클래스에게 위임하여, 어떤 클래스의 인스턴스를 만들지를 서브클래스가 결정하도록 하는 패턴</li>
+  <li>(3) 기존 객체의 인터페이스를 변환하여 클라이언트가 기대하는 다른 인터페이스로 사용할 수 있도록 해주는 구조 패턴</li>
+</ul>
   </div>
   <details>
     <summary>정답 및 해설 보기</summary>
@@ -384,7 +384,7 @@ D04      | 기계공학
         <div class="step">• <strong>Singleton</strong> (생성): 전역적으로 하나의 인스턴스만 유지 (DB 커넥션 풀 등)</div>
         <div class="step">• <strong>Factory Method</strong> (생성): 객체 생성을 서브클래스에 위임, 느슨한 결합</div>
         <div class="step">• <strong>Adapter</strong> (구조): 호환되지 않는 인터페이스를 연결 (Wrapper 패턴이라고도 함)</div>
-        <div class="step">• 자주 출제: Observer, Strategy, Template Method, Bridge, Decorator 등</div>
+        <div class="step">• 함께 볼 패턴: Observer, Strategy, Template Method, Bridge, Decorator 등</div>
       </div>
     </div>
   </details>
@@ -532,14 +532,11 @@ r = <span class="tp">Rectangle</span>(<span class="num">3</span>, <span class="n
   </div>
   <div class="question-body">
     <p class="q-text">다음 빈칸에 알맞은 용어를 쓰시오.</p>
-<pre><code>(1) 모듈 간의 ( ________ )(은)는 낮을수록 좋고,
-    모듈 내부의 ( ________ )(은)는 높을수록 좋다.
-
-(2) 결합도의 순서를 약한 것부터 나열하면:
-    자료 → ( ① ) → ( ② ) → 외부 → 공통 → 내용
-
-(3) 다른 모듈의 내부 기능과 자료를 직접 참조하는
-    가장 강한(나쁜) 결합도는 ( ________ ) 결합도이다.</code></pre>
+<ul class="fill-list">
+  <li>(1) 모듈 간의 <span class="blank">&nbsp;</span>은/는 낮을수록 좋고, 모듈 내부의 <span class="blank">&nbsp;</span>은/는 높을수록 좋다.</li>
+  <li>(2) 결합도의 순서를 약한 것부터 나열하면: 자료 → <span class="blank">①</span> → <span class="blank">②</span> → 외부 → 공통 → 내용</li>
+  <li>(3) 다른 모듈의 내부 기능과 자료를 직접 참조하는 가장 강한(나쁜) 결합도는 <span class="blank">&nbsp;</span> 결합도이다.</li>
+</ul>
   </div>
   <details>
     <summary>정답 및 해설 보기</summary>
@@ -566,7 +563,7 @@ r = <span class="tp">Rectangle</span>(<span class="num">3</span>, <span class="n
     </div>
   </div>
   <div class="question-body">
-    <p class="q-text">다음 코드에 대해 <strong>구문 커버리지(Statement Coverage) 100%</strong>를 달성하기 위한 최소 테스트 케이스 수와, <strong>조건/분기 커버리지(Branch Coverage) 100%</strong>를 달성하기 위한 최소 테스트 케이스 수를 각각 쓰시오.</p>
+    <p class="q-text">다음 코드에 대해 <strong>구문 커버리지(Statement Coverage) 100%</strong>를 달성하기 위한 최소 테스트 케이스 수와, <strong>분기 커버리지(Branch Coverage) 100%</strong>를 달성하기 위한 최소 테스트 케이스 수를 각각 쓰시오.</p>
 <pre><code><span class="kw">int</span> <span class="fn">check</span>(<span class="kw">int</span> x, <span class="kw">int</span> y) {
     <span class="kw">int</span> result = <span class="num">0</span>;
     <span class="kw">if</span> (x &gt; <span class="num">0</span> &amp;&amp; y &gt; <span class="num">0</span>)
@@ -644,17 +641,22 @@ r = <span class="tp">Rectangle</span>(<span class="num">3</span>, <span class="n
   </div>
   <div class="question-body">
     <p class="q-text">다음 SQL문의 실행 결과를 쓰시오.</p>
-<pre><code><span class="cmt">-- 성적 테이블</span>
-학번 | 이름    | 점수
-<span class="num">101</span>  | 김철수  | <span class="num">85</span>
-<span class="num">102</span>  | 이영희  | <span class="num">92</span>
-<span class="num">103</span>  | 박민수  | <span class="num">78</span>
-<span class="num">104</span>  | 최지은  | <span class="num">95</span>
-<span class="num">105</span>  | 정하늘  | <span class="num">88</span>
-
-<span class="kw">SELECT</span> 이름, 점수
+<p class="table-name">성적 테이블</p>
+<div class="table-wrap">
+<table>
+  <tr><th scope="col">학번</th><th scope="col">이름</th><th scope="col">점수</th></tr>
+  <tr><td>101</td><td>김철수</td><td>85</td></tr>
+  <tr><td>102</td><td>이영희</td><td>92</td></tr>
+  <tr><td>103</td><td>박민수</td><td>78</td></tr>
+  <tr><td>104</td><td>최지은</td><td>95</td></tr>
+  <tr><td>105</td><td>정하늘</td><td>88</td></tr>
+</table>
+</div>
+<pre><code><span class="kw">SELECT</span> 이름, 점수
 <span class="kw">FROM</span> 성적
-<span class="kw">WHERE</span> 점수 &gt; (<span class="kw">SELECT</span> <span class="fn">AVG</span>(점수) <span class="kw">FROM</span> 성적)
+<span class="kw">WHERE</span> 점수 &gt; (
+    <span class="kw">SELECT</span> <span class="fn">AVG</span>(점수) <span class="kw">FROM</span> 성적
+)
 <span class="kw">ORDER BY</span> 점수 <span class="kw">DESC</span>;</code></pre>
   </div>
   <details>
@@ -682,13 +684,21 @@ r = <span class="tp">Rectangle</span>(<span class="num">3</span>, <span class="n
   </div>
   <div class="question-body">
     <p class="q-text">다음 이진 트리를 <strong>후위 순회(Postorder)</strong> 한 결과를 쓰시오.</p>
-<pre><code><span class="cmt">         A
-        / \
-       B   C
-      / \   \
-     D   E   F
-    /
-   G</span></code></pre>
+<svg class="figure" viewBox="0 0 250 212" width="250" height="212" role="img" aria-label="이진 트리. A의 왼쪽 자식은 B, 오른쪽 자식은 C. B의 왼쪽 자식은 D, 오른쪽 자식은 E. C의 오른쪽 자식은 F. D의 왼쪽 자식은 G.">
+  <path class="edge" d="M118.7 34.7 L91.3 65.3"/>
+  <path class="edge" d="M141.8 34.2 L172.2 65.8"/>
+  <path class="edge" d="M71.6 92.8 L56.4 119.2"/>
+  <path class="edge" d="M89.2 92.3 L106.8 119.7"/>
+  <path class="edge" d="M193.5 92.1 L212.5 119.9"/>
+  <path class="edge" d="M40.8 149.4 L29.2 174.6"/>
+  <circle cx="130" cy="22" r="17"/><text x="130" y="27" text-anchor="middle">A</text>
+  <circle cx="80" cy="78" r="17"/><text x="80" y="83" text-anchor="middle">B</text>
+  <circle cx="184" cy="78" r="17"/><text x="184" y="83" text-anchor="middle">C</text>
+  <circle cx="48" cy="134" r="17"/><text x="48" y="139" text-anchor="middle">D</text>
+  <circle cx="116" cy="134" r="17"/><text x="116" y="139" text-anchor="middle">E</text>
+  <circle cx="222" cy="134" r="17"/><text x="222" y="139" text-anchor="middle">F</text>
+  <circle cx="22" cy="190" r="17"/><text x="22" y="195" text-anchor="middle">G</text>
+</svg>
   </div>
   <details>
     <summary>정답 및 해설 보기</summary>
@@ -717,26 +727,18 @@ r = <span class="tp">Rectangle</span>(<span class="num">3</span>, <span class="n
   </div>
   <div class="question-body">
     <p class="q-text">다음 설명에 해당하는 보안 공격 용어를 쓰시오.</p>
-<pre><code>(1) 공격자가 웹 페이지에 악성 스크립트를 삽입하여,
-    다른 사용자의 브라우저에서 해당 스크립트가
-    실행되도록 하는 공격
-    → ( ________ )
-
-(2) 사용자가 자신의 의지와 무관하게
-    공격자가 의도한 행위(수정, 삭제, 등록 등)를
-    특정 웹 사이트에 요청하게 하는 공격
-    → ( ________ )
-
-(3) 웹 애플리케이션의 입력값에 SQL 구문을 삽입하여
-    데이터베이스를 비정상적으로 조작하는 공격
-    → ( ________ )</code></pre>
+<ul class="fill-list">
+  <li>(1) 공격자가 웹 페이지에 악성 스크립트를 삽입하여, 다른 사용자의 브라우저에서 해당 스크립트가 실행되도록 하는 공격</li>
+  <li>(2) 사용자가 자신의 의지와 무관하게 공격자가 의도한 행위(수정, 삭제, 등록 등)를 특정 웹 사이트에 요청하게 하는 공격</li>
+  <li>(3) 웹 애플리케이션의 입력값에 SQL 구문을 삽입하여 데이터베이스를 비정상적으로 조작하는 공격</li>
+</ul>
   </div>
   <details>
     <summary>정답 및 해설 보기</summary>
     <div class="answer-content">
       <div class="answer-value">(1) XSS (Cross-Site Scripting)<br>(2) CSRF (Cross-Site Request Forgery)<br>(3) SQL Injection (SQL 삽입 공격)</div>
       <div class="explanation">
-        <strong>핵심:</strong> 웹 보안 3대 공격으로 매 시험 자주 출제됩니다.<br>
+        <strong>핵심:</strong> 세 공격은 무엇을 악용하는지로 구분합니다.<br>
         <div class="step">• <strong>XSS</strong>: 악성 스크립트 삽입, 쿠키 탈취·세션 하이재킹. 대응: 입력값 검증, HTML 인코딩</div>
         <div class="step">• <strong>CSRF</strong>: 사용자의 인증된 세션을 악용. 대응: CSRF 토큰 사용, Referer 검증</div>
         <div class="step">• <strong>SQL Injection</strong>: 입력란에 ' OR 1=1 -- 등 삽입. 대응: PreparedStatement, 입력값 검증</div>
@@ -798,20 +800,11 @@ r = <span class="tp">Rectangle</span>(<span class="num">3</span>, <span class="n
   </div>
   <div class="question-body">
     <p class="q-text">다음 설명에 해당하는 신기술 용어를 쓰시오.</p>
-<pre><code>(1) 컨테이너화된 애플리케이션의 배포, 확장,
-    관리를 자동화하는 오픈소스 플랫폼으로
-    Google이 개발하여 CNCF에 기증한 기술
-    → ( ________ )
-
-(2) 블록체인 기술을 활용하여 디지털 자산에
-    고유한 값을 부여하는 대체 불가능한 토큰으로
-    디지털 예술품, 게임 아이템 등에 활용
-    → ( ________ )
-
-(3) 소프트웨어 개발(Dev)과 운영(Ops)을 결합한 것으로,
-    개발과 운영 간의 소통, 협업, 통합을 강조하는
-    개발 방법론 및 문화
-    → ( ________ )</code></pre>
+<ul class="fill-list">
+  <li>(1) 컨테이너화된 애플리케이션의 배포, 확장, 관리를 자동화하는 오픈소스 플랫폼으로 Google이 개발하여 CNCF에 기증한 기술</li>
+  <li>(2) 블록체인 기술을 활용하여 디지털 자산에 고유한 값을 부여하는 대체 불가능한 토큰으로 디지털 예술품, 게임 아이템 등에 활용</li>
+  <li>(3) 소프트웨어 개발(Dev)과 운영(Ops)을 결합한 것으로, 개발과 운영 간의 소통, 협업, 통합을 강조하는 개발 방법론 및 문화</li>
+</ul>
   </div>
   <details>
     <summary>정답 및 해설 보기</summary>
@@ -886,23 +879,32 @@ r = <span class="tp">Rectangle</span>(<span class="num">3</span>, <span class="n
   </div>
   <div class="question-body">
     <p class="q-text">다음 제어 흐름 그래프(CFG)에서 McCabe의 순환 복잡도(Cyclomatic Complexity)를 구하시오.</p>
-<pre><code><span class="cmt">제어 흐름 그래프:
-
-    ①  →  ②  →  ③
-    |      ↓      |
-    |      ④      |
-    |     / \     |
-    |    ⑤   ⑥   |
-    |     \ /     |
-    |      ⑦  ←--+
-    |      |
-    +---→  ⑧
-
-간선(Edge) 수: 10
-노드(Node) 수: 8
-연결 요소(P):  1</span>
-
-<span class="cmt">McCabe 순환 복잡도 공식: V(G) = E - N + 2P</span></code></pre>
+<svg class="figure" viewBox="0 0 280 292" width="280" height="292" role="img" aria-label="제어 흐름 그래프. 간선은 ①→②, ①→⑧, ②→③, ②→④, ③→⑦, ④→⑤, ④→⑥, ⑤→⑦, ⑥→⑦, ⑦→⑧.">
+  <path class="edge" d="M41 24 L123 24"/><path class="edge" d="M114.9 20.1 L123 24 L114.9 27.9"/>
+  <path class="edge" d="M157 24 L239 24"/><path class="edge" d="M230.9 20.1 L239 24 L230.9 27.9"/>
+  <path class="edge" d="M140 41 L140 71"/><path class="edge" d="M143.9 62.9 L140 71 L136.1 62.9"/>
+  <path class="edge" d="M129.1 101.1 L100.9 134.9"/><path class="edge" d="M109.1 131.2 L100.9 134.9 L103.1 126.2"/>
+  <path class="edge" d="M150.9 101.1 L179.1 134.9"/><path class="edge" d="M176.9 126.2 L179.1 134.9 L170.9 131.2"/>
+  <path class="edge" d="M100.9 161.1 L129.1 194.9"/><path class="edge" d="M126.9 186.2 L129.1 194.9 L120.9 191.2"/>
+  <path class="edge" d="M179.1 161.1 L150.9 194.9"/><path class="edge" d="M159.1 191.2 L150.9 194.9 L153.1 186.2"/>
+  <path class="edge" d="M140 225 L140 251"/><path class="edge" d="M143.9 242.9 L140 251 L136.1 242.9"/>
+  <path class="edge" d="M256 41 L256 208 L157 208"/><path class="edge" d="M165.1 211.9 L157 208 L165.1 204.1"/>
+  <path class="edge" d="M24 41 L24 268 L123 268"/><path class="edge" d="M114.9 264.1 L123 268 L114.9 271.9"/>
+  <circle cx="24" cy="24" r="17"/><text x="24" y="29" text-anchor="middle">①</text>
+  <circle cx="140" cy="24" r="17"/><text x="140" y="29" text-anchor="middle">②</text>
+  <circle cx="256" cy="24" r="17"/><text x="256" y="29" text-anchor="middle">③</text>
+  <circle cx="140" cy="88" r="17"/><text x="140" y="93" text-anchor="middle">④</text>
+  <circle cx="90" cy="148" r="17"/><text x="90" y="153" text-anchor="middle">⑤</text>
+  <circle cx="190" cy="148" r="17"/><text x="190" y="153" text-anchor="middle">⑥</text>
+  <circle cx="140" cy="208" r="17"/><text x="140" y="213" text-anchor="middle">⑦</text>
+  <circle cx="140" cy="268" r="17"/><text x="140" y="273" text-anchor="middle">⑧</text>
+</svg>
+<ul class="fill-list">
+  <li>간선(Edge) 수: 10</li>
+  <li>노드(Node) 수: 8</li>
+  <li>연결 요소(P): 1</li>
+  <li>McCabe 순환 복잡도 공식: V(G) = E - N + 2P</li>
+</ul>
   </div>
   <details>
     <summary>정답 및 해설 보기</summary>
@@ -914,7 +916,6 @@ r = <span class="tp">Rectangle</span>(<span class="num">3</span>, <span class="n
         <div class="step">• 또는 <strong>V(G) = 조건문(분기) 수 + 1</strong>로도 계산 가능 (갈라지는 노드 ①, ②, ④ 3개 + 1 = 4)</div>
         <div class="step">• 복잡도가 10 이하이면 양호, 20 이상이면 리팩토링 권장</div>
         <div class="step">• 이 값은 최소 테스트 경로 수를 의미합니다</div>
-        <div class="step">• 실기 시험에서는 그래프가 주어지고 E, N을 세어 계산하는 유형이 출제됩니다</div>
       </div>
     </div>
   </details>

@@ -93,3 +93,44 @@ test('the offline cache lists every page and module, and nothing that is missing
   for (const file of [...pages, ...modules]) assert.ok(listed.includes(file), file);
   for (const file of listed) assert.doesNotThrow(() => read(file), file);
 });
+
+const card = (deck, q) => read(deck + '.html').split(/(?=<div class="question-card")/)[q];
+const rowsOf = (table) => [...table.matchAll(/<tr>(.*?)<\/tr>/g)].map((row) =>
+  [...row[1].matchAll(/<t[hd][^>]*>(.*?)<\/t[hd]>/g)].map((cell) => cell[1]));
+
+/* Replays FIFO and LRU, so the drawn frames cannot drift from the answer or the steps. */
+test('the page replacement tables show what the algorithms do', () => {
+  const tables = [...card('os', 4).split('answer-content')[1].matchAll(/<table class="frames">[\s\S]*?<\/table>/g)].map((m) => m[0]);
+  assert.equal(tables.length, 2);
+  for (const [i, lru] of [false, true].entries()) {
+    const [head, ...body] = rowsOf(tables[i]);
+    const [f1, f2, f3, faults] = body.map((row) => row.slice(1));
+    const frames = ['', '', ''];
+    let order = [];
+    let count = 0;
+    head.slice(1).forEach((page, t) => {
+      const hit = frames.includes(page);
+      if (!hit) {
+        const slot = frames.includes('') ? frames.indexOf('') : frames.indexOf(order.shift());
+        frames[slot] = page;
+        count++;
+      }
+      if (!hit || lru) order = [...order.filter((other) => other !== page), page];
+      assert.deepEqual([f1[t], f2[t], f3[t]], frames, `${lru ? 'LRU' : 'FIFO'} at ${t}`);
+      assert.equal(faults[t], hit ? '' : '●');
+    });
+    assert.ok(questionsOf('os')[3].answer.includes(`${lru ? 'LRU' : 'FIFO'}: ${count}회`));
+  }
+});
+
+test('the index whose leaves are linked is a B+Tree, not a B-Tree', () => {
+  assert.match(questionsOf('db')[6].answer, /^\(1\) B\+Tree/);
+});
+
+test('figures are drawn, not typed: no box characters that fall apart in a proportional font', () => {
+  for (const deck of DECKS) assert.doesNotMatch(read(deck.id + '.html'), /[┌┐└┘├┤┬┴┼━╱╲]/, deck.id);
+});
+
+test('SQL with tied scores names an order for them', () => {
+  assert.match(questionsOf('sql')[8].code, /ORDER BY SCORE DESC, NAME DESC/);
+});

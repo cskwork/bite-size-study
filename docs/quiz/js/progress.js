@@ -101,6 +101,16 @@ export function wrongQuestions(data) {
   return list;
 }
 
+/* The subject to offer after this one: the next in order that still has open questions. */
+export function nextTarget(data, deckId) {
+  const at = DECKS.findIndex((deck) => deck.id === deckId);
+  for (const deck of [...DECKS.slice(at + 1), ...DECKS.slice(0, at)]) {
+    const q = firstOpen(data, deck);
+    if (q) return { deck, q };
+  }
+  return null;
+}
+
 /* Where "이어서 풀기" goes: the last deck if it has open questions, else the first deck that does. */
 export function resumeTarget(data) {
   const lastDeck = data.last ? findDeck(data.last.deck) : null;

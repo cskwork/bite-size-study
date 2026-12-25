@@ -103,7 +103,7 @@
   </div>
   <div class="concept-card">
     <h3>인덱스</h3>
-    <p>B-Tree, 해시, 클러스터드 인덱스로 검색 성능 향상</p>
+    <p>B+Tree, 해시, 클러스터드 인덱스로 검색 성능 향상</p>
   </div>
   <div class="concept-card">
     <h3>회복 기법</h3>
@@ -136,13 +136,13 @@
   <div class="question-body">
     <p class="q-text">다음은 정규화 과정이다. 각 정규형의 조건에 해당하는 괄호를 채우시오.</p>
     <p><strong>비정규 릴레이션</strong><br>
-    &nbsp;&nbsp;&nbsp;↓ ( ① )을/를 제거<br>
+    &nbsp;&nbsp;&nbsp;↓ <span class="blank">①</span>을/를 제거<br>
     <strong>제1정규형(1NF)</strong><br>
-    &nbsp;&nbsp;&nbsp;↓ ( ② )을/를 제거<br>
+    &nbsp;&nbsp;&nbsp;↓ <span class="blank">②</span>을/를 제거<br>
     <strong>제2정규형(2NF)</strong><br>
-    &nbsp;&nbsp;&nbsp;↓ ( ③ )을/를 제거<br>
+    &nbsp;&nbsp;&nbsp;↓ <span class="blank">③</span>을/를 제거<br>
     <strong>제3정규형(3NF)</strong><br>
-    &nbsp;&nbsp;&nbsp;↓ ( ④ )을/를 제거<br>
+    &nbsp;&nbsp;&nbsp;↓ <span class="blank">④</span>을/를 제거<br>
     <strong>BCNF</strong></p>
   </div>
   <details>
@@ -347,14 +347,15 @@
   <details>
     <summary>정답 및 해설 보기</summary>
     <div class="answer-content">
-      <div class="answer-value">(1) B-Tree(B트리) 인덱스<br>(2) 해시(Hash) 인덱스<br>(3) 클러스터드(Clustered) 인덱스</div>
+      <div class="answer-value">(1) B+Tree(B플러스 트리) 인덱스<br>(2) 해시(Hash) 인덱스<br>(3) 클러스터드(Clustered) 인덱스</div>
       <div class="explanation">
         <strong>핵심:</strong> 인덱스 유형별 특성 비교<br>
-        <div class="step">• <strong>B-Tree:</strong> 대부분의 DBMS 기본 인덱스. O(log N) 검색. 범위/정렬 검색 가능</div>
-        <div class="step">• <strong>B+Tree:</strong> B-Tree의 변형. 리프 노드에만 데이터, 리프 간 연결 리스트</div>
+        <div class="step">• <strong>B+Tree:</strong> 리프 노드에만 데이터를 두고 리프끼리 연결 리스트로 이음. 범위/정렬 검색에 효율적. O(log N) 검색</div>
+        <div class="step">• <strong>B-Tree:</strong> 중간 노드에도 데이터가 있어 리프를 연결 리스트로 이은 구조가 아님. 다만 DBMS 문서에서는 B+Tree 인덱스도 흔히 B-Tree 인덱스라고 부름</div>
         <div class="step">• <strong>해시:</strong> O(1) 검색. =, IN 조건에 최적. &gt;, &lt;, BETWEEN 불가</div>
         <div class="step">• <strong>클러스터드:</strong> 물리적 정렬 = 인덱스 순서. 테이블당 1개. 영어사전과 유사</div>
         <div class="step">• <strong>넌클러스터드:</strong> 별도의 인덱스 페이지 사용. 테이블당 여러 개 가능. 책 뒤의 색인과 유사</div>
+        <div class="trap">“리프 노드가 연결 리스트로 연결”은 B-Tree와 B+Tree를 가르는 특징입니다.</div>
       </div>
     </div>
   </details>

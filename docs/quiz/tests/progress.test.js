@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { findDeck } from '../js/catalog.js';
+import { DECKS, findDeck } from '../js/catalog.js';
 import {
   answerOf, clearDeck, deckStats, emptyProgress, firstOpen, gradeOf, migrateLegacy, normalizeProgress,
-  resumeTarget, setAnswer, setGrade, wrongQuestions
+  resumeTarget, nextTarget, setAnswer, setGrade, wrongQuestions
 } from '../js/progress.js';
 
 test('a record saved before written answers existed still loads', () => {
@@ -63,4 +63,15 @@ test('resume prefers the last deck, then the first open one', () => {
   assert.equal(firstOpen(data, findDeck('os')), null);
   assert.equal(resumeTarget(data).deck.id, 'java');
   assert.equal(wrongQuestions(data).length, 10);
+});
+
+test('the next subject is the following one with open questions, and none when all are done', () => {
+  const data = emptyProgress();
+  assert.deepEqual([nextTarget(data, 'sql').deck.id, nextTarget(data, 'sql').q], ['db', 1]);
+  for (let q = 1; q <= 10; q++) setGrade(data, 'db', q, 'right');
+  setGrade(data, 'network', 1, 'wrong');
+  assert.deepEqual([nextTarget(data, 'sql').deck.id, nextTarget(data, 'sql').q], ['network', 2]);
+  assert.equal(nextTarget(data, 'integration').deck.id, 'java');
+  for (const deck of DECKS) for (let q = 1; q <= deck.total; q++) setGrade(data, deck.id, q, 'right');
+  assert.equal(nextTarget(data, 'sql'), null);
 });

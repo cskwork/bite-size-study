@@ -9,4 +9,6 @@ All rasters were generated on 2026-09-24 with GPT Image 2 (ChatGPT Images 2.0) t
 | `img/empty-ring.webp` | Filter empty state | 320×320 | Decorative (`alt=""`); the empty-state heading carries the message |
 | `img/og.jpg` | Open Graph / social card | 1200×630 | `og:image:alt` in `index.html`. Contains the text "정보처리기사 실기 / 퀴즈 130제 / 12개 과목 · 풀고 채점하고 오답만 다시" |
 
+`fonts/arrows.woff2` holds five arrows drawn for this site; no third-party outlines.
+
 Icons in `icons/` are hand-authored SVG (ring-bound card with a red-pen circle).

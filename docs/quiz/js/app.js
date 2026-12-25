@@ -1,5 +1,6 @@
 /* Entry for every page. <body data-page> picks the module; data-deck names the subject. */
 import { initNav } from './ui/nav.js';
+import { initOfflineStatus } from './ui/offline.js';
 import { migrateLegacyProgress } from './storage.js';
 
 const PAGES = {
@@ -10,6 +11,7 @@ const PAGES = {
 };
 
 initNav();
+initOfflineStatus();
 migrateLegacyProgress();
 PAGES[document.body.dataset.page]();
 

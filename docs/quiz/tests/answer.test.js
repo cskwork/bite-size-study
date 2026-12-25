@@ -83,3 +83,10 @@ test('only program output questions are exact', () => {
   assert.ok(isCodeOutput('다음 C 코드의 실행 결과를 쓰시오.'));
   assert.ok(!isCodeOutput('다음 SQL문의 실행 결과를 쓰시오.'));
 });
+
+test('the kind the question already names may be left out, the term may not', () => {
+  const official = '(1) B+Tree(B플러스 트리) 인덱스\n(2) 해시(Hash) 인덱스\n(3) 클러스터드(Clustered) 인덱스';
+  assert.equal(compareAnswer('B+Tree\n해시\n클러스터드', official), 'match');
+  assert.equal(compareAnswer('B-Tree\n해시\n클러스터드', official), 'differs');
+  assert.equal(compareAnswer('인덱스\n해시\n클러스터드', official), 'differs');
+});

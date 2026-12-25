@@ -207,6 +207,7 @@ Rounded card stock: tags 6px, controls 10px, buttons 12px, cards 14px, hub decks
 - **Shape:** gently rounded (12px), 52px tall.
 - **Primary:** ballpoint ink with white text ("이어서 풀기"); in dark mode it becomes code-yellow with ink text.
 - **Review:** white with red text and a red 1.5px ring ("틀린 문제 다시 보기"), shown only when misses exist.
+- **Pick:** white with an ink ring ("과목 골라 풀기"), always beside the primary button on the hub.
 - **Hover / Focus:** 2px lift with a deeper shadow; focus is a 2px ink outline at 3px offset.
 
 ### Chips
@@ -220,11 +221,20 @@ Rounded card stock: tags 6px, controls 10px, buttons 12px, cards 14px, hub decks
 - **Answer sheet:** a labelled "내 답" field in the code face under every problem, 16px so iOS does not zoom.
 - **Exam bar:** remaining time, answered count and submit on one row, 20 numbered slots below. A written slot takes the exam cobalt; the last 10 minutes underline the clock. Red stays reserved for grading.
 
+### Figures and code
+- **Code:** lines fold on phones instead of scrolling sideways; a folded line hangs 3ch under its own start, and phones halve the indent.
+- **Figures:** inline SVG in ink on card stock, numbered gaps in the deck ink. Tables are real tables; a four-column text table becomes labelled blocks on phones. Never draw with box characters.
+- **Gaps:** a dashed box in the deck ink holding the number.
+
+### Finish sheet
+A punched card after the last question: how many were right and wrong, one primary action (left-over questions, then wrong ones, then the next subject). It states the result and never celebrates with points.
+
 ### Navigation
+- **Offline:** two short lines beside the brand while the connection is gone; nothing when online.
 - **Deck nav:** each link carries a small swatch of its subject dye; the current page is an ink-filled pill with `aria-current="page"`. On phones it opens from a 44px toggle as a two-column list and closes on Escape.
 
 ### Grade control (signature)
-Two labelled buttons after the explanation: "맞았어요" with a hand-drawn ○ and "틀렸어요" with a hand-drawn ✕, both in grading red. Pressing one draws the same mark on the card corner (stroke animation), fills the tally slot, and saves to localStorage. Pressing it again clears the grade.
+Two labelled buttons after the explanation: "맞았어요" with a hand-drawn ○ and "틀렸어요" with a hand-drawn ✕, both in grading red. Pressing one draws the same mark on the card corner (stroke animation), fills the tally slot, and saves to localStorage. Pressing it again clears the grade, except within 0.8 seconds, so a double tap keeps it. "틀린 문제" deals the missed cards again: blank answer, closed solution, no mark; the stored grade changes only when the card is graded again.
 
 ## Do's and Don'ts
 

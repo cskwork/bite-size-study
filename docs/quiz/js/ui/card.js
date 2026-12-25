@@ -47,7 +47,7 @@ function renderComparison(box, answer, question, withText) {
  *   onAnswer(text)  called while typing; leave out for a read-only card (exam result)
  *   onGrade(grade)  called with 'right' or 'wrong'
  *   onReveal()      called when the answer is opened
- * Returns { setGrade(grade, { animate }), setAnswer(text) }.
+ * Returns { setGrade(grade, { animate }), setAnswer(text), restart() }.
  */
 export function enhanceCard(card, { answer, onAnswer, onGrade, onReveal }) {
   const question = describeCard(card);
@@ -110,6 +110,12 @@ export function enhanceCard(card, { answer, onAnswer, onGrade, onReveal }) {
       answer = text;
       if (field) field.value = text;
       compare();
+    },
+    /* a fresh try: no earlier answer, mark or open explanation */
+    restart() {
+      details.open = false;
+      this.setAnswer('');
+      this.setGrade('');
     }
   };
 }

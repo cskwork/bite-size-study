@@ -134,38 +134,25 @@
     </div>
   </div>
   <div class="question-body">
-    <p class="q-text">UML 2.0의 다이어그램은 크게 <strong>구조 다이어그램(7가지)</strong>과 <strong>행위 다이어그램(7가지)</strong>으로 나뉩니다. 14가지 다이어그램의 이름을 모두 쓰시오.</p>
+    <p class="q-text">UML 2.x의 다이어그램은 크게 <strong>구조 다이어그램(7가지)</strong>과 <strong>행위 다이어그램(7가지)</strong>으로 나뉩니다. 14가지 다이어그램의 이름을 모두 쓰시오.</p>
   </div>
   <details>
     <summary>정답 및 해설 보기</summary>
     <div class="answer-content">
       <div class="answer-value">구조: 클래스, 객체, 컴포넌트, 배치, 복합구조, 패키지, 프로파일<br>행위: 유스케이스, 활동, 상태 머신, 시퀀스, 커뮤니케이션, 상호작용 개요, 타이밍</div>
       <div class="explanation">
-<pre><code>┌─── UML 2.0 다이어그램 (14가지) ───────────────┐
-│                                                │
-│  ★ 구조 다이어그램 (Structure, 7가지)          │
-│  ┌──────────────────────────────────────┐      │
-│  │ 1. 클래스 다이어그램 (Class)         │      │
-│  │ 2. 객체 다이어그램 (Object)          │      │
-│  │ 3. 컴포넌트 다이어그램 (Component)   │      │
-│  │ 4. 배치 다이어그램 (Deployment)      │      │
-│  │ 5. 복합구조 다이어그램 (Composite)   │      │
-│  │ 6. 패키지 다이어그램 (Package)       │      │
-│  │ 7. 프로파일 다이어그램 (Profile)     │      │
-│  └──────────────────────────────────────┘      │
-│                                                │
-│  ★ 행위 다이어그램 (Behavior, 7가지)           │
-│  ┌──────────────────────────────────────┐      │
-│  │ 1. 유스케이스 다이어그램 (Use Case)  │      │
-│  │ 2. 활동 다이어그램 (Activity)        │      │
-│  │ 3. 상태 머신 다이어그램 (State)      │      │
-│  │ 4. 시퀀스 다이어그램 (Sequence)      │      │
-│  │ 5. 커뮤니케이션 다이어그램 (Comm.)   │      │
-│  │ 6. 상호작용 개요 다이어그램           │      │
-│  │    (Interaction Overview)            │      │
-│  │ 7. 타이밍 다이어그램 (Timing)        │      │
-│  └──────────────────────────────────────┘      │
-└────────────────────────────────────────────────┘</code></pre>
+<div class="table-wrap">
+<table>
+  <tr><th scope="col">구조 다이어그램 7가지</th><th scope="col">행위 다이어그램 7가지</th></tr>
+  <tr><td>클래스<wbr>(Class)</td><td>유스케이스<wbr>(Use Case)</td></tr>
+  <tr><td>객체<wbr>(Object)</td><td>활동<wbr>(Activity)</td></tr>
+  <tr><td>컴포넌트<wbr>(Component)</td><td>상태 머신<wbr>(State Machine)</td></tr>
+  <tr><td>배치<wbr>(Deployment)</td><td>시퀀스<wbr>(Sequence)</td></tr>
+  <tr><td>복합구조<wbr>(Composite Structure)</td><td>커뮤니케이션<wbr>(Communication)</td></tr>
+  <tr><td>패키지<wbr>(Package)</td><td>상호작용 개요<wbr>(Interaction Overview)</td></tr>
+  <tr><td>프로파일<wbr>(Profile)</td><td>타이밍<wbr>(Timing)</td></tr>
+</table>
+</div>
         <div class="step">• Tip: 암기 팁 구조: <strong>클객컴배복패프</strong></div>
         <div class="step">• Tip: 암기 팁 행위: <strong>유활상시커상타</strong></div>
         <div class="step">• 시퀀스, 커뮤니케이션, 상호작용개요, 타이밍은 <strong>상호작용 다이어그램</strong>의 하위</div>
@@ -185,53 +172,34 @@
   </div>
   <div class="question-body">
     <p class="q-text">클래스 다이어그램에서 사용하는 다음 관계들의 <strong>의미, 표기법(화살표), 예시</strong>를 각각 설명하시오.</p>
-<pre><code>(1) 연관 (Association)
-(2) 집합 (Aggregation)
-(3) 합성 (Composition)
-(4) 의존 (Dependency)
-(5) 일반화 (Generalization)
-(6) 실체화 (Realization)</code></pre>
+<ul class="fill-list">
+  <li>(1) 연관 (Association)</li>
+  <li>(2) 집합 (Aggregation)</li>
+  <li>(3) 합성 (Composition)</li>
+  <li>(4) 의존 (Dependency)</li>
+  <li>(5) 일반화 (Generalization)</li>
+  <li>(6) 실체화 (Realization)</li>
+</ul>
   </div>
   <details>
     <summary>정답 및 해설 보기</summary>
     <div class="answer-content">
-      <div class="answer-value">(1) 연관: 실선 화살표, 학생 → 수강과목<br>(2) 집합: 빈 마름모와 실선, 팀 ◇─ 선수<br>(3) 합성: 채운 마름모와 실선, 건물 ◆─ 방<br>(4) 의존: 점선 화살표, 자동차 → 주유소<br>(5) 일반화: 실선과 빈 삼각형, 고양이 ─▷ 동물<br>(6) 실체화: 점선과 빈 삼각형, ArrayList ▷ List</div>
+      <div class="answer-value">(1) 연관: 실선 화살표, 학생 → 수강과목<br>(2) 집합: 빈 마름모와 실선, 팀 ◇─ 선수<br>(3) 합성: 채운 마름모와 실선, 건물 ◆─ 방<br>(4) 의존: 점선 화살표, 자동차 → 주유소<br>(5) 일반화: 실선과 빈 삼각형, 고양이 ─▷ 동물<br>(6) 실체화: 점선과 빈 삼각형, ArrayList - -▷ List</div>
       <div class="explanation">
-<pre><code>┌─── 클래스 다이어그램 관계 ────────────────────────┐
-│                                                    │
-│ (1) 연관 (Association)                             │
-│     A ────────→ B      실선 + 화살표              │
-│     "A가 B를 참조/사용" (has-a 느슨한 관계)        │
-│     예: 학생 → 수강과목                            │
-│                                                    │
-│ (2) 집합 (Aggregation)                             │
-│     A ◇────→ B        빈 마름모 + 실선            │
-│     "전체-부분" 관계, 독립적 생명주기              │
-│     예: 팀 ◇── 선수 (팀 해체해도 선수 존재)       │
-│                                                    │
-│ (3) 합성 (Composition)                             │
-│     A ◆────→ B        채운 마름모 + 실선          │
-│     "전체-부분" 관계, 동일 생명주기                │
-│     예: 건물 ◆── 방 (건물 파괴 시 방도 소멸)      │
-│                                                    │
-│ (4) 의존 (Dependency)                              │
-│     A - - - -→ B       점선 + 화살표              │
-│     "일시적 사용" (매개변수, 지역변수)             │
-│     예: 자동차 - - → 주유소                       │
-│                                                    │
-│ (5) 일반화 (Generalization)                        │
-│     B ────▷ A          실선 + 빈 삼각형           │
-│     "상속" 관계 (is-a)                             │
-│     예: 고양이 ──▷ 동물                           │
-│                                                    │
-│ (6) 실체화 (Realization)                           │
-│     B - - -▷ A         점선 + 빈 삼각형           │
-│     "인터페이스 구현"                              │
-│     예: ArrayList - -▷ List(인터페이스)            │
-└────────────────────────────────────────────────────┘</code></pre>
+<div class="table-wrap">
+<table class="relations">
+  <tr><th scope="col">관계와 표기</th><th scope="col">뜻과 예</th></tr>
+  <tr><td><strong>연관</strong>(Association)<svg class="figure" viewBox="0 0 140 32" width="140" height="32" role="img" aria-label="연관 표기"><text x="10" y="21" text-anchor="middle">A</text><path class="edge" d="M22 16 L118 16"/><path class="edge" d="M109.9 12.1 L118 16 L109.9 19.9"/><text x="130" y="21" text-anchor="middle">B</text></svg></td><td>실선 화살표. A가 B를 참조한다. 예: 학생 → 수강과목</td></tr>
+  <tr><td><strong>집합</strong>(Aggregation)<svg class="figure" viewBox="0 0 140 32" width="140" height="32" role="img" aria-label="집합 표기"><text x="10" y="21" text-anchor="middle">A</text><path class="hollow" d="M22 16 L31 11 L40 16 L31 21Z"/><path class="edge" d="M40 16 L118 16"/><text x="130" y="21" text-anchor="middle">B</text></svg></td><td>빈 마름모와 실선. 전체와 부분이 따로 존재할 수 있다. 예: 팀과 선수 (팀이 해체되어도 선수는 남음)</td></tr>
+  <tr><td><strong>합성</strong>(Composition)<svg class="figure" viewBox="0 0 140 32" width="140" height="32" role="img" aria-label="합성 표기"><text x="10" y="21" text-anchor="middle">A</text><path class="solid" d="M22 16 L31 11 L40 16 L31 21Z"/><path class="edge" d="M40 16 L118 16"/><text x="130" y="21" text-anchor="middle">B</text></svg></td><td>채운 마름모와 실선. 전체와 부분의 생명주기가 같다. 예: 건물과 방 (건물이 없어지면 방도 없어짐)</td></tr>
+  <tr><td><strong>의존</strong>(Dependency)<svg class="figure" viewBox="0 0 140 32" width="140" height="32" role="img" aria-label="의존 표기"><text x="10" y="21" text-anchor="middle">A</text><path class="dash" d="M22 16 L118 16"/><path class="edge" d="M109.9 12.1 L118 16 L109.9 19.9"/><text x="130" y="21" text-anchor="middle">B</text></svg></td><td>점선 화살표. 매개변수나 지역변수로 잠깐 사용한다. 예: 자동차와 주유소</td></tr>
+  <tr><td><strong>일반화</strong>(Generalization)<svg class="figure" viewBox="0 0 140 32" width="140" height="32" role="img" aria-label="일반화 표기"><text x="10" y="21" text-anchor="middle">B</text><path class="edge" d="M22 16 L109.9 16"/><path class="hollow" d="M109.9 12.1 L118 16 L109.9 19.9Z"/><text x="130" y="21" text-anchor="middle">A</text></svg></td><td>실선과 빈 삼각형. 상속(is-a) 관계이며 자식이 부모를 가리킨다. 예: 고양이<wbr>(B)와 동물<wbr>(A)</td></tr>
+  <tr><td><strong>실체화</strong>(Realization)<svg class="figure" viewBox="0 0 140 32" width="140" height="32" role="img" aria-label="실체화 표기"><text x="10" y="21" text-anchor="middle">B</text><path class="dash" d="M22 16 L109.9 16"/><path class="hollow" d="M109.9 12.1 L118 16 L109.9 19.9Z"/><text x="130" y="21" text-anchor="middle">A</text></svg></td><td>점선과 빈 삼각형. 인터페이스를 구현한다. 예: ArrayList(B)와 List(A)</td></tr>
+</table>
+</div>
         <div class="step">• <strong>집합 vs 합성</strong>: 생명주기 의존 여부가 핵심 차이</div>
         <div class="step">• <strong>일반화 vs 실체화</strong>: 상속(실선) vs 인터페이스 구현(점선)</div>
-        <div class="step">• 의존 관계가 가장 약한 결합도, 합성이 가장 강한 결합도</div>
+        <div class="step">• 연관, 집합, 합성 중에서는 합성의 결합이 가장 강함</div>
       </div>
     </div>
   </details>
@@ -248,45 +216,40 @@
   </div>
   <div class="question-body">
     <p class="q-text">다음 유스케이스 다이어그램에서 <strong>(가), (나), (다)</strong>에 들어갈 관계를 쓰고, <code>&lt;&lt;include&gt;&gt;</code>와 <code>&lt;&lt;extend&gt;&gt;</code>의 차이를 설명하시오.</p>
-<pre><code>   ┌─────────────────────────────────┐
-   │         온라인 쇼핑몰            │
-   │                                  │
-   │  ┌──────────┐   (가)   ┌──────┐ │
-   │  │ 상품 주문 │ ------→ │ 로그인│ │
-   │  └──────────┘          └──────┘ │
-   │       │                          │
- 고객     │ (나)                      │
-   │       ↓                          │
-   │  ┌──────────┐                    │
-   │  │쿠폰 적용  │                    │
-   │  └──────────┘                    │
-   │                                  │
-   │  ┌──────────┐  (다)  ┌────────┐ │
-   │  │ 결제 처리 │ -----→│ 영수증 │ │
-   │  └──────────┘        │ 발급   │ │
-   │                      └────────┘ │
-   └─────────────────────────────────┘</code></pre>
+<svg class="figure" viewBox="0 0 344 300" width="344" height="300" role="img" aria-label="온라인 쇼핑몰 유스케이스 다이어그램. 고객이 상품 주문과 결제 처리에 연결된다. (가)는 상품 주문에서 로그인으로, (나)는 쿠폰 적용에서 상품 주문으로, (다)는 결제 처리에서 영수증 발급으로 향하는 점선 화살표다.">
+  <rect class="frame" x="62" y="8" width="276" height="284" rx="4"/>
+  <text x="200" y="30" text-anchor="middle" class="note">온라인 쇼핑몰</text>
+  <circle cx="24" cy="120" r="8"/>
+  <path class="edge" d="M24 128 L24 154 M10 137 L38 137 M24 154 L13 172 M24 154 L35 172"/>
+  <text x="24" y="192" text-anchor="middle">고객</text>
+  <path class="edge" d="M42 132 L77 86"/>
+  <path class="edge" d="M42 156 L79 222"/>
+  <ellipse cx="122" cy="72" rx="46" ry="22"/><text x="122" y="77" text-anchor="middle">상품 주문</text>
+  <ellipse cx="284" cy="72" rx="46" ry="22"/><text x="284" y="77" text-anchor="middle">로그인</text>
+  <ellipse cx="122" cy="158" rx="46" ry="22"/><text x="122" y="163" text-anchor="middle">쿠폰 적용</text>
+  <ellipse cx="122" cy="248" rx="46" ry="22"/><text x="122" y="253" text-anchor="middle">결제 처리</text>
+  <ellipse cx="284" cy="248" rx="48" ry="22"/><text x="284" y="253" text-anchor="middle">영수증 발급</text>
+  <path class="dash" d="M168 72 L238 72"/><path class="edge" d="M229.9 68.1 L238 72 L229.9 75.9"/>
+  <path class="dash" d="M122 136 L122 94"/><path class="edge" d="M118.1 102.1 L122 94 L125.9 102.1"/>
+  <path class="dash" d="M168 248 L236 248"/><path class="edge" d="M227.9 244.1 L236 248 L227.9 251.9"/>
+  <text x="203" y="62" text-anchor="middle" class="key">(가)</text>
+  <text x="140" y="120" text-anchor="start" class="key">(나)</text>
+  <text x="202" y="238" text-anchor="middle" class="key">(다)</text>
+</svg>
   </div>
   <details>
     <summary>정답 및 해설 보기</summary>
     <div class="answer-content">
-      <div class="answer-value">(가) &lt;&lt;include&gt;&gt; (나) &lt;&lt;extend&gt;&gt; (다) &lt;&lt;include&gt;&gt;<br>차이: include는 기본 유스케이스를 실행할 때 반드시 함께 실행되고, extend는 특정 조건에서만 선택적으로 실행된다.</div>
+      <div class="answer-value">(가) &lt;&lt;include&gt;&gt;<br>(나) &lt;&lt;extend&gt;&gt;<br>(다) &lt;&lt;include&gt;&gt;<br>차이: include는 기본 유스케이스를 실행할 때 반드시 함께 실행되고, extend는 특정 조건에서만 선택적으로 실행된다.</div>
       <div class="explanation">
-<pre><code>┌─── include vs extend ──────────────────────────┐
-│                                                  │
-│  &lt;&lt;include&gt;&gt; (포함)                             │
-│  ━━━━━━━━━━━━━━━━━━━━                            │
-│  • 기본 유스케이스 실행 시 반드시 포함            │
-│  • 방향: 기본 ──→ 포함되는 유스케이스            │
-│  • 예: 상품주문 시 로그인은 필수                  │
-│        결제처리 시 영수증발급은 필수              │
-│                                                  │
-│  &lt;&lt;extend&gt;&gt; (확장)                              │
-│  ━━━━━━━━━━━━━━━━━━━━                            │
-│  • 특정 조건에서만 선택적으로 수행               │
-│  • 방향: 확장 유스케이스 ──→ 기본 유스케이스     │
-│  • 예: 쿠폰 적용은 쿠폰이 있을 때만 수행        │
-└──────────────────────────────────────────────────┘</code></pre>
+<div class="table-wrap">
+<table>
+  <tr><th scope="col">구분</th><th scope="col">&lt;&lt;include&gt;&gt; (포함)</th><th scope="col">&lt;&lt;extend&gt;&gt; (확장)</th></tr>
+  <tr><th scope="row">실행</th><td>기본 유스케이스를 실행할 때 반드시 포함</td><td>특정 조건에서만 선택적으로 수행</td></tr>
+  <tr><th scope="row">화살표 방향</th><td>기본 → 포함되는 유스케이스</td><td>확장 → 기본 유스케이스</td></tr>
+  <tr><th scope="row">예</th><td>상품 주문에는 로그인이, 결제 처리에는 영수증 발급이 필수</td><td>쿠폰 적용은 쿠폰이 있을 때만 상품 주문을 확장</td></tr>
+</table>
+</div>
         <div class="step">• <strong>include</strong>: 필수적 포함 (반드시 실행)</div>
         <div class="step">• <strong>extend</strong>: 선택적 확장 (조건부 실행)</div>
         <div class="step">• 화살표 방향 주의! include는 기본→포함, extend는 확장→기본</div>
@@ -307,23 +270,28 @@
   </div>
   <div class="question-body">
     <p class="q-text">다음 시퀀스 다이어그램의 구성요소 <strong>(가)~(마)</strong>의 명칭을 쓰시오.</p>
-<pre><code>  (가)          (가)          (가)
- [고객]      [주문시스템]    [DB]
-   |              |            |
-   | ─── (나) ──→ |            |   1. 주문 요청
-   |              |            |
-   |              | ── (나) ──→|   2. 주문 저장
-   |              |            |
-   |              | ←─ (다) ──│   3. 저장 확인
-   |              |            |
-   |  ┌── (라) ──┐|            |
-   |  │  주문검증 ││            |   4. 자체 처리
-   |  └──────────┘|            |
-   |              |            |
-   | ←── (다) ───│            |   5. 주문 완료
-   |              |            |
-   ▼              ▼            ▼
-        (마) - 생명선</code></pre>
+<svg class="figure" viewBox="0 0 344 392" width="344" height="392" role="img" aria-label="고객, 주문 시스템, DB의 시퀀스 다이어그램. 위쪽 사각형이 (가), 실선 화살표가 (나), 점선 화살표가 (다), 주문 시스템이 자신에게 보내는 화살표가 (라), 사각형 아래로 내려오는 점선이 (마)다.">
+  <text x="50" y="16" text-anchor="middle" class="key">(가)</text>
+  <text x="172" y="16" text-anchor="middle" class="key">(가)</text>
+  <text x="300" y="16" text-anchor="middle" class="key">(가)</text>
+  <rect x="13" y="25" width="74" height="34" rx="4"/><text x="50" y="47.0" text-anchor="middle">고객</text>
+  <rect x="128" y="25" width="88" height="34" rx="4"/><text x="172" y="47.0" text-anchor="middle">주문 시스템</text>
+  <rect x="267" y="25" width="66" height="34" rx="4"/><text x="300" y="47.0" text-anchor="middle">DB</text>
+  <path class="dash" d="M50 59 L50 376"/>
+  <path class="dash" d="M172 59 L172 376"/>
+  <path class="dash" d="M300 59 L300 376"/>
+  <path class="edge" d="M50 102 L163.9 102"/><path class="solid" d="M163.9 98.1 L172 102 L163.9 105.9Z"/>
+  <text x="111" y="94" text-anchor="middle">(나) 주문 요청</text>
+  <path class="edge" d="M172 150 L291.9 150"/><path class="solid" d="M291.9 146.1 L300 150 L291.9 153.9Z"/>
+  <text x="236" y="142" text-anchor="middle">(나) 주문 저장</text>
+  <path class="dash" d="M300 198 L172 198"/><path class="edge" d="M180.1 201.9 L172 198 L180.1 194.1"/>
+  <text x="236" y="190" text-anchor="middle">(다) 저장 확인</text>
+  <path class="edge" d="M172 232 L206 232 L206 258 L180.1 258"/><path class="solid" d="M180.1 261.9 L172 258 L180.1 254.1Z"/>
+  <text x="214" y="250" text-anchor="start">(라) 주문 검증</text>
+  <path class="dash" d="M172 310 L50 310"/><path class="edge" d="M58.1 313.9 L50 310 L58.1 306.1"/>
+  <text x="111" y="302" text-anchor="middle">(다) 주문 완료</text>
+  <text x="62" y="356" text-anchor="start" class="key">(마)</text>
+</svg>
   </div>
   <details>
     <summary>정답 및 해설 보기</summary>
@@ -336,24 +304,31 @@
         (마) 생명선(Lifeline)
       </div>
       <div class="explanation">
-<pre><code>┌─── 시퀀스 다이어그램 구성요소 ──────────────────┐
-│                                                  │
-│  객체(Object)     : 상단 사각형, 역할 표시       │
-│  생명선(Lifeline) : 객체 아래 점선(시간 흐름)    │
-│  활성 상자        : 생명선 위 좁은 사각형        │
-│                     (처리 중인 구간)              │
-│                                                  │
-│  메시지 종류:                                    │
-│  ──────→  동기 메시지 (실선+채운 화살표)         │
-│  ─ ─ ─ →  비동기 메시지 (실선+열린 화살표)      │
-│  ← ─ ─ ─  응답/반환 메시지 (점선)               │
-│  ┌──→     자체 메시지 (Self Message)             │
-│  └──┘                                            │
-│                                                  │
-│  복합 프래그먼트:                                │
-│  alt (대안), opt (선택), loop (반복)             │
-│  par (병행), break (중단)                        │
-└──────────────────────────────────────────────────┘</code></pre>
+<p class="figure-title">시퀀스 다이어그램의 구성요소</p>
+<dl class="notes">
+  <dt>객체(Object)</dt>
+  <dd>위쪽 사각형. 역할을 표시한다.</dd>
+  <dt>생명선(Lifeline)</dt>
+  <dd>객체 아래 점선. 시간의 흐름을 나타낸다.</dd>
+  <dt>활성 상자</dt>
+  <dd>생명선 위의 좁은 사각형. 처리 중인 구간이다.</dd>
+</dl>
+<p class="figure-title">메시지 종류</p>
+<dl class="notes">
+  <dt>동기 메시지</dt>
+  <dd>실선과 채운 화살표</dd>
+  <dt>비동기 메시지</dt>
+  <dd>실선과 열린 화살표</dd>
+  <dt>응답(반환) 메시지</dt>
+  <dd>점선과 열린 화살표</dd>
+  <dt>자체 메시지(Self Message)</dt>
+  <dd>자기 자신에게 돌아오는 화살표</dd>
+</dl>
+<p class="figure-title">복합 프래그먼트</p>
+<dl class="notes">
+  <dt>alt, opt, loop, par, break</dt>
+  <dd>대안, 선택, 반복, 병행, 중단</dd>
+</dl>
         <div class="step">• 시퀀스 다이어그램은 <strong>시간 순서</strong>대로 메시지를 표현</div>
         <div class="step">• 위에서 아래로 시간이 흐름</div>
         <div class="step">• 동기 메시지: 응답을 기다림, 비동기: 기다리지 않음</div>
@@ -373,22 +348,25 @@
   </div>
   <div class="question-body">
     <p class="q-text">다음은 주문 시스템의 상태 다이어그램입니다. 빈칸 <strong>(가)~(라)</strong>에 들어갈 상태 또는 전이 조건을 쓰시오.</p>
-<pre><code>  ●(시작)
-  │
-  ▼
-┌──────┐  주문접수   ┌──────┐  결제완료   ┌──────┐
-│ (가) │ ─────────→ │ (나) │ ─────────→ │ (다) │
-└──────┘            └──────┘            └──────┘
-                       │                    │
-                    (라) 조건              배송완료
-                       │                    │
-                       ▼                    ▼
-                   ┌──────┐            ┌──────┐
-                   │ 취소됨 │            │ 완료됨 │
-                   └──────┘            └──────┘
-                                           │
-                                           ▼
-                                         ◉(종료)</code></pre>
+<svg class="figure" viewBox="0 0 344 250" width="344" height="250" role="img" aria-label="주문 상태 다이어그램. 시작에서 (가), 주문 접수로 (나), 결제 완료로 (다), 배송 완료로 완료됨을 거쳐 종료된다. (나)에서 (라) 조건이면 취소됨으로 간다.">
+  <circle class="solid" cx="10" cy="60" r="7"/>
+  <path class="edge" d="M17 60 L38 60"/><path class="edge" d="M29.9 56.1 L38 60 L29.9 63.9"/>
+  <rect x="38" y="42" width="52" height="36" rx="12"/><text x="64" y="65.0" text-anchor="middle" class="key">(가)</text>
+  <rect x="162" y="42" width="52" height="36" rx="12"/><text x="188" y="65.0" text-anchor="middle" class="key">(나)</text>
+  <rect x="282" y="42" width="52" height="36" rx="12"/><text x="308" y="65.0" text-anchor="middle" class="key">(다)</text>
+  <path class="edge" d="M90 60 L162 60"/><path class="edge" d="M153.9 56.1 L162 60 L153.9 63.9"/>
+  <text x="125" y="50" text-anchor="middle" class="note">주문 접수</text>
+  <path class="edge" d="M214 60 L282 60"/><path class="edge" d="M273.9 56.1 L282 60 L273.9 63.9"/>
+  <text x="247" y="50" text-anchor="middle" class="note">결제 완료</text>
+  <path class="edge" d="M188 78 L188 138"/><path class="edge" d="M191.9 129.9 L188 138 L184.1 129.9"/>
+  <text x="196" y="112" text-anchor="start" class="key">(라)</text>
+  <path class="edge" d="M308 78 L308 138"/><path class="edge" d="M311.9 129.9 L308 138 L304.1 129.9"/>
+  <text x="300" y="112" text-anchor="end" class="note">배송 완료</text>
+  <rect x="156" y="138" width="64" height="36" rx="12"/><text x="188" y="161.0" text-anchor="middle">취소됨</text>
+  <rect x="276" y="138" width="64" height="36" rx="12"/><text x="308" y="161.0" text-anchor="middle">완료됨</text>
+  <path class="edge" d="M308 174 L308 214"/><path class="edge" d="M311.9 205.9 L308 214 L304.1 205.9"/>
+  <circle cx="308" cy="224" r="9"/><circle class="solid" cx="308" cy="224" r="5"/>
+</svg>
   </div>
   <details>
     <summary>정답 및 해설 보기</summary>
@@ -400,24 +378,20 @@
         (라) 결제 취소/결제 실패
       </div>
       <div class="explanation">
-<pre><code>┌─── 상태 다이어그램 구성요소 ─────────────────────┐
-│                                                    │
-│  ● 시작 상태 (Initial State)                      │
-│     → 검은 원으로 표시                             │
-│                                                    │
-│  ◉ 종료 상태 (Final State)                        │
-│     → 이중 원으로 표시                             │
-│                                                    │
-│  ┌──────┐ 상태 (State)                            │
-│  │ 이름  │ → 둥근 사각형                           │
-│  └──────┘                                          │
-│                                                    │
-│  ──(이벤트)──→  전이 (Transition)                  │
-│     → 이벤트/조건에 의한 상태 변화                 │
-│                                                    │
-│  전이 표기: 이벤트[조건]/액션                      │
-│  예: 결제요청[잔액충분]/결제처리                    │
-└────────────────────────────────────────────────────┘</code></pre>
+<p class="figure-title">상태 다이어그램의 구성요소</p>
+<dl class="notes">
+  <dt>시작 상태(Initial State)</dt>
+  <dd>검은 원으로 표시한다.</dd>
+  <dt>종료 상태(Final State)</dt>
+  <dd>이중 원으로 표시한다.</dd>
+  <dt>상태(State)</dt>
+  <dd>둥근 사각형 안에 이름을 쓴다.</dd>
+  <dt>전이(Transition)</dt>
+  <dd>화살표. 이벤트나 조건에 따른 상태 변화이다.</dd>
+  <dt>전이 표기</dt>
+  <dd>이벤트[조건]/액션. 예: 결제요청[잔액충분]/결제처리</dd>
+</dl>
+        <div class="step">• 상태 이름은 예시이므로 뜻이 같으면 맞은 것으로 채점하세요</div>
         <div class="step">• 상태 다이어그램은 <strong>하나의 객체</strong>의 상태 변화를 표현</div>
         <div class="step">• 전이(Transition): 이벤트에 의해 한 상태에서 다른 상태로 변화</div>
         <div class="step">• 가드 조건 [guard]: 전이 발생 조건을 대괄호로 표기</div>
@@ -437,20 +411,13 @@
   </div>
   <div class="question-body">
     <p class="q-text">다음 설명에 해당하는 <strong>GoF 생성(Creational) 디자인 패턴</strong>의 이름을 쓰시오.</p>
-<pre><code>(1) 클래스의 인스턴스가 하나만 생성되도록 보장하고
-    전역 접근점을 제공하는 패턴
-
-(2) 객체 생성을 서브클래스에 위임하여
-    생성할 객체의 클래스를 결정하는 패턴
-
-(3) 복잡한 객체의 생성 과정과 표현을 분리하여
-    동일한 생성 절차로 다양한 표현을 만드는 패턴
-
-(4) 기존 객체를 복제(clone)하여
-    새로운 객체를 생성하는 패턴
-
-(5) 관련 객체들의 군(family)을 생성하는
-    인터페이스를 제공하는 패턴</code></pre>
+<ul class="fill-list">
+  <li>(1) 클래스의 인스턴스가 하나만 생성되도록 보장하고 전역 접근점을 제공하는 패턴</li>
+  <li>(2) 객체 생성을 서브클래스에 위임하여 생성할 객체의 클래스를 결정하는 패턴</li>
+  <li>(3) 복잡한 객체의 생성 과정과 표현을 분리하여 동일한 생성 절차로 다양한 표현을 만드는 패턴</li>
+  <li>(4) 기존 객체를 복제(clone)하여 새로운 객체를 생성하는 패턴</li>
+  <li>(5) 관련 객체들의 군(family)을 생성하는 인터페이스를 제공하는 패턴</li>
+</ul>
   </div>
   <details>
     <summary>정답 및 해설 보기</summary>
@@ -463,32 +430,24 @@
         (5) Abstract Factory (추상 팩토리)
       </div>
       <div class="explanation">
-<pre><code>┌─── GoF 생성 패턴 5가지 ──────────────────────────┐
-│                                                    │
-│  1. Singleton (싱글톤)                             │
-│     → 인스턴스 1개 보장, getInstance() 사용        │
-│     예: 데이터베이스 연결 풀, 설정 관리            │
-│                                                    │
-│  2. Factory Method (팩토리 메서드)                 │
-│     → 객체 생성을 서브클래스에 위임                │
-│     → "어떤 클래스"를 만들지 서브클래스가 결정     │
-│     예: 문서 앱 - createDocument()                 │
-│                                                    │
-│  3. Abstract Factory (추상 팩토리)                 │
-│     → 관련 객체 군을 한꺼번에 생성                 │
-│     → 팩토리의 팩토리                              │
-│     예: Windows/Mac UI 컴포넌트 세트               │
-│                                                    │
-│  4. Builder (빌더)                                 │
-│     → 복잡한 객체를 단계별로 생성                  │
-│     → 생성 과정과 표현 분리                        │
-│     예: SQL 쿼리 빌더, 피자 주문                   │
-│                                                    │
-│  5. Prototype (프로토타입)                         │
-│     → 원본 객체를 clone하여 새 객체 생성           │
-│     → 생성 비용이 클 때 유용                       │
-│     예: 게임 캐릭터 복제, 스프레드시트 셀 복사     │
-└────────────────────────────────────────────────────┘</code></pre>
+<p class="figure-title">GoF 생성 패턴 5가지</p>
+<dl class="notes">
+  <dt>Singleton (싱글톤)</dt>
+  <dd>인스턴스 1개를 보장하고 getInstance()로 접근한다.</dd>
+  <dd>예: 데이터베이스 연결 풀, 설정 관리</dd>
+  <dt>Factory Method (팩토리 메서드)</dt>
+  <dd>객체 생성을 서브클래스에 위임해, 어떤 클래스를 만들지 서브클래스가 결정한다.</dd>
+  <dd>예: 문서 앱의 createDocument()</dd>
+  <dt>Abstract Factory (추상 팩토리)</dt>
+  <dd>관련 객체 군을 한꺼번에 생성한다.</dd>
+  <dd>예: Windows/Mac UI 컴포넌트 세트</dd>
+  <dt>Builder (빌더)</dt>
+  <dd>복잡한 객체를 단계별로 생성하고, 생성 과정과 표현을 분리한다.</dd>
+  <dd>예: SQL 쿼리 빌더, 피자 주문</dd>
+  <dt>Prototype (프로토타입)</dt>
+  <dd>원본 객체를 clone하여 새 객체를 만든다. 생성 비용이 클 때 유용하다.</dd>
+  <dd>예: 게임 캐릭터 복제, 스프레드시트 셀 복사</dd>
+</dl>
         <div class="step">• Tip: 암기: <strong>"싱팩빌프추"</strong> (Singleton, Factory, Builder, Prototype, Abstract Factory)</div>
         <div class="step">• Factory Method vs Abstract Factory: 단일 객체 vs 객체 군</div>
         <div class="step">• 생성 패턴의 공통 목적: 객체 생성의 <strong>유연성과 재사용성</strong> 향상</div>
@@ -508,23 +467,14 @@
   </div>
   <div class="question-body">
     <p class="q-text">다음 설명에 해당하는 <strong>GoF 구조(Structural) 디자인 패턴</strong>의 이름을 쓰시오.</p>
-<pre><code>(1) 호환되지 않는 인터페이스를 가진 클래스들을
-    함께 동작할 수 있도록 변환하는 패턴
-
-(2) 구현부에서 추상층을 분리하여
-    각각 독립적으로 변형할 수 있게 하는 패턴
-
-(3) 객체들을 트리 구조로 구성하여
-    부분-전체 계층을 표현하는 패턴
-
-(4) 객체에 동적으로 새로운 기능을
-    추가할 수 있게 하는 패턴
-
-(5) 복잡한 서브시스템에 대한 간단한
-    통합 인터페이스를 제공하는 패턴
-
-(6) 다른 객체에 대한 접근을 제어하기 위해
-    대리자를 제공하는 패턴</code></pre>
+<ul class="fill-list">
+  <li>(1) 호환되지 않는 인터페이스를 가진 클래스들을 함께 동작할 수 있도록 변환하는 패턴</li>
+  <li>(2) 구현부에서 추상층을 분리하여 각각 독립적으로 변형할 수 있게 하는 패턴</li>
+  <li>(3) 객체들을 트리 구조로 구성하여 부분-전체 계층을 표현하는 패턴</li>
+  <li>(4) 객체에 동적으로 새로운 기능을 추가할 수 있게 하는 패턴</li>
+  <li>(5) 복잡한 서브시스템에 대한 간단한 통합 인터페이스를 제공하는 패턴</li>
+  <li>(6) 다른 객체에 대한 접근을 제어하기 위해 대리자를 제공하는 패턴</li>
+</ul>
   </div>
   <details>
     <summary>정답 및 해설 보기</summary>
@@ -538,36 +488,30 @@
         (6) Proxy (프록시)
       </div>
       <div class="explanation">
-<pre><code>┌─── GoF 구조 패턴 (주요 6가지 + 1) ──────────────┐
-│                                                    │
-│  1. Adapter (어댑터) - "변환기"                    │
-│     → 인터페이스 변환, 호환성 제공                 │
-│     예: 110V→220V 변환 어댑터                      │
-│                                                    │
-│  2. Bridge (브리지) - "분리"                       │
-│     → 추상과 구현을 분리, 독립적 확장              │
-│     예: 도형(원,사각형) × 색상(빨강,파랑)          │
-│                                                    │
-│  3. Composite (컴포지트) - "트리"                  │
-│     → 개별 객체와 복합 객체를 동일하게 다룸        │
-│     예: 파일시스템(파일+폴더)                      │
-│                                                    │
-│  4. Decorator (데코레이터) - "감싸기"              │
-│     → 상속 없이 동적으로 기능 추가                 │
-│     예: 커피 + 우유 + 시럽 (토핑 추가)             │
-│                                                    │
-│  5. Facade (퍼사드) - "정면"                       │
-│     → 복잡한 시스템의 단순한 인터페이스            │
-│     예: 컴퓨터 전원 버튼 (내부 복잡한 부팅 과정)   │
-│                                                    │
-│  6. Proxy (프록시) - "대리자"                      │
-│     → 접근 제어, 지연 로딩, 보안                   │
-│     예: 이미지 프록시, 원격 프록시                  │
-│                                                    │
-│  7. Flyweight (플라이웨이트) - "경량"              │
-│     → 공유를 통해 메모리 절약                      │
-│     예: 문자 폰트 객체 공유                        │
-└────────────────────────────────────────────────────┘</code></pre>
+<p class="figure-title">GoF 구조 패턴 7가지</p>
+<dl class="notes">
+  <dt>Adapter (어댑터): 변환기</dt>
+  <dd>인터페이스를 변환해 호환되게 한다.</dd>
+  <dd>예: 110V→220V 변환 어댑터</dd>
+  <dt>Bridge (브리지): 분리</dt>
+  <dd>추상과 구현을 분리해 독립적으로 확장한다.</dd>
+  <dd>예: 도형(원, 사각형) × 색상(빨강, 파랑)</dd>
+  <dt>Composite (컴포지트): 트리</dt>
+  <dd>개별 객체와 복합 객체를 동일하게 다룬다.</dd>
+  <dd>예: 파일 시스템(파일과 폴더)</dd>
+  <dt>Decorator (데코레이터): 감싸기</dt>
+  <dd>상속 없이 동적으로 기능을 추가한다.</dd>
+  <dd>예: 커피 + 우유 + 시럽</dd>
+  <dt>Facade (퍼사드): 정면</dt>
+  <dd>복잡한 시스템에 단순한 인터페이스를 제공한다.</dd>
+  <dd>예: 컴퓨터 전원 버튼</dd>
+  <dt>Proxy (프록시): 대리자</dt>
+  <dd>접근 제어, 지연 로딩, 보안에 쓴다.</dd>
+  <dd>예: 이미지 프록시, 원격 프록시</dd>
+  <dt>Flyweight (플라이웨이트): 경량</dt>
+  <dd>공유를 통해 메모리를 절약한다.</dd>
+  <dd>예: 문자 폰트 객체 공유</dd>
+</dl>
         <div class="step">• Tip: 암기: <strong>"어브컴데퍼프플"</strong></div>
         <div class="step">• Adapter vs Bridge: Adapter는 기존 호환, Bridge는 설계 시 분리</div>
         <div class="step">• Decorator vs Proxy: Decorator는 기능 추가, Proxy는 접근 제어</div>
@@ -587,20 +531,13 @@
   </div>
   <div class="question-body">
     <p class="q-text">다음 설명에 해당하는 <strong>GoF 행위(Behavioral) 디자인 패턴</strong>의 이름을 쓰시오.</p>
-<pre><code>(1) 객체의 상태 변화를 관찰하여
-    의존 객체들에게 자동으로 통지하는 패턴
-
-(2) 알고리즘 군을 정의하고 캡슐화하여
-    실행 시 교환 가능하게 하는 패턴
-
-(3) 요청을 객체로 캡슐화하여
-    매개변수화, 큐잉, 로깅, 취소를 지원하는 패턴
-
-(4) 알고리즘의 구조(골격)를 상위 클래스에서 정의하고
-    세부 단계를 하위 클래스에서 구현하는 패턴
-
-(5) 객체의 내부 상태에 따라 행위를 변경하여
-    마치 클래스가 바뀌는 것처럼 보이게 하는 패턴</code></pre>
+<ul class="fill-list">
+  <li>(1) 객체의 상태 변화를 관찰하여 의존 객체들에게 자동으로 통지하는 패턴</li>
+  <li>(2) 알고리즘 군을 정의하고 캡슐화하여 실행 시 교환 가능하게 하는 패턴</li>
+  <li>(3) 요청을 객체로 캡슐화하여 매개변수화, 큐잉, 로깅, 취소를 지원하는 패턴</li>
+  <li>(4) 알고리즘의 구조(골격)를 상위 클래스에서 정의하고 세부 단계를 하위 클래스에서 구현하는 패턴</li>
+  <li>(5) 객체의 내부 상태에 따라 행위를 변경하여 마치 클래스가 바뀌는 것처럼 보이게 하는 패턴</li>
+</ul>
   </div>
   <details>
     <summary>정답 및 해설 보기</summary>
@@ -613,36 +550,26 @@
         (5) State (상태)
       </div>
       <div class="explanation">
-<pre><code>┌─── GoF 행위 패턴 (주요 5가지) ───────────────────┐
-│                                                    │
-│  1. Observer (옵서버) - "관찰자/구독"              │
-│     → 1:N 의존 관계, 상태 변화 시 자동 통지       │
-│     예: 유튜브 구독, 이벤트 리스너                 │
-│     → publish-subscribe 패턴                       │
-│                                                    │
-│  2. Strategy (전략) - "교환 가능한 알고리즘"       │
-│     → 알고리즘을 캡슐화하여 런타임에 교체          │
-│     예: 정렬 전략(버블/퀵/머지) 교체               │
-│     → if-else 대신 전략 객체로 분리                │
-│                                                    │
-│  3. Command (커맨드) - "명령 객체화"               │
-│     → 요청을 객체로 캡슐화                         │
-│     → Undo/Redo, 매크로 기록 가능                  │
-│     예: 리모컨 버튼, 주문 시스템                   │
-│                                                    │
-│  4. Template Method (템플릿 메서드) - "골격 정의"  │
-│     → 상위 클래스에서 알고리즘 골격 정의           │
-│     → 하위 클래스에서 세부 단계 오버라이드         │
-│     예: 음료 제조(물끓이기→우려내기→컵에따르기)    │
-│                                                    │
-│  5. State (상태) - "상태에 따른 행위 변경"         │
-│     → 상태를 객체로 표현, 상태별 행위 위임         │
-│     예: 자판기 상태(동전없음/동전있음/판매중)      │
-└────────────────────────────────────────────────────┘
-
-기타 행위 패턴:
-  Iterator, Mediator, Memento, Chain of Responsibility,
-  Visitor, Interpreter</code></pre>
+<p class="figure-title">GoF 행위 패턴 중 주요 5가지</p>
+<dl class="notes">
+  <dt>Observer (옵서버): 관찰자, 구독</dt>
+  <dd>1:N 의존 관계에서 상태가 변하면 자동으로 통지한다.</dd>
+  <dd>예: 유튜브 구독, 이벤트 리스너</dd>
+  <dt>Strategy (전략): 교환 가능한 알고리즘</dt>
+  <dd>알고리즘을 캡슐화해 실행 중에 교체한다. if-else 대신 전략 객체로 분리한다.</dd>
+  <dd>예: 정렬 전략(버블, 퀵, 머지) 교체</dd>
+  <dt>Command (커맨드): 명령 객체화</dt>
+  <dd>요청을 객체로 캡슐화해 실행 취소와 매크로 기록을 할 수 있다.</dd>
+  <dd>예: 리모컨 버튼, 주문 시스템</dd>
+  <dt>Template Method (템플릿 메서드): 골격 정의</dt>
+  <dd>상위 클래스가 알고리즘 골격을 정의하고 하위 클래스가 세부 단계를 오버라이드한다.</dd>
+  <dd>예: 음료 제조(물 끓이기 → 우려내기 → 컵에 따르기)</dd>
+  <dt>State (상태): 상태에 따른 행위 변경</dt>
+  <dd>상태를 객체로 표현하고 상태별 행위를 위임한다.</dd>
+  <dd>예: 자판기 상태(동전 없음, 동전 있음, 판매 중)</dd>
+  <dt>그 밖의 행위 패턴 6가지</dt>
+  <dd>Iterator, Mediator, Memento, Chain of Responsibility, Visitor, Interpreter</dd>
+</dl>
         <div class="step">• Strategy vs State: Strategy는 <strong>알고리즘 교체</strong>, State는 <strong>상태 전환</strong></div>
         <div class="step">• Template Method: <strong>상속</strong> 기반, Strategy: <strong>구성(위임)</strong> 기반</div>
         <div class="step">• Observer: MVC 패턴의 핵심 (Model→View 통지)</div>
@@ -662,49 +589,34 @@
   </div>
   <div class="question-body">
     <p class="q-text">객체지향 설계의 <strong>SOLID 원칙</strong> 5가지의 영문 명칭과 의미를 쓰시오.</p>
-<pre><code>S - ( ? )
-O - ( ? )
-L - ( ? )
-I - ( ? )
-D - ( ? )</code></pre>
+<ul class="fill-list">
+  <li>S - <span class="blank">&nbsp;</span></li>
+  <li>O - <span class="blank">&nbsp;</span></li>
+  <li>L - <span class="blank">&nbsp;</span></li>
+  <li>I - <span class="blank">&nbsp;</span></li>
+  <li>D - <span class="blank">&nbsp;</span></li>
+</ul>
   </div>
   <details>
     <summary>정답 및 해설 보기</summary>
     <div class="answer-content">
       <div class="answer-value">S - 단일 책임 원칙(Single Responsibility Principle)<br>O - 개방-폐쇄 원칙(Open/Closed Principle)<br>L - 리스코프 치환 원칙(Liskov Substitution Principle)<br>I - 인터페이스 분리 원칙(Interface Segregation Principle)<br>D - 의존 역전 원칙(Dependency Inversion Principle)</div>
       <div class="explanation">
-<pre><code>┌─── SOLID 원칙 ───────────────────────────────────┐
-│                                                    │
-│  S - Single Responsibility Principle               │
-│      단일 책임 원칙                                │
-│      "클래스는 하나의 책임만 가져야 한다"          │
-│      → 변경의 이유가 하나여야 함                   │
-│                                                    │
-│  O - Open/Closed Principle                         │
-│      개방-폐쇄 원칙                                │
-│      "확장에는 열려 있고, 변경에는 닫혀야 한다"    │
-│      → 기존 코드 수정 없이 기능 추가               │
-│                                                    │
-│  L - Liskov Substitution Principle                 │
-│      리스코프 치환 원칙                            │
-│      "자식 클래스는 부모 클래스를 대체할 수 있다"  │
-│      → 상속 관계의 올바른 설계                     │
-│                                                    │
-│  I - Interface Segregation Principle               │
-│      인터페이스 분리 원칙                          │
-│      "클라이언트가 사용하지 않는 인터페이스에      │
-│       의존하지 않아야 한다"                        │
-│      → 작고 구체적인 인터페이스로 분리             │
-│                                                    │
-│  D - Dependency Inversion Principle                │
-│      의존 역전 원칙                                │
-│      "고수준 모듈은 저수준 모듈에 의존하면 안되고  │
-│       추상화에 의존해야 한다"                      │
-│      → 인터페이스/추상클래스에 의존                │
-└────────────────────────────────────────────────────┘</code></pre>
+<dl class="notes">
+  <dt>S - Single Responsibility Principle, 단일 책임 원칙</dt>
+  <dd>클래스는 하나의 책임만 가져야 한다. 변경의 이유가 하나여야 한다.</dd>
+  <dt>O - Open/Closed Principle, 개방-폐쇄 원칙</dt>
+  <dd>확장에는 열려 있고 변경에는 닫혀 있어야 한다. 기존 코드를 고치지 않고 기능을 추가한다.</dd>
+  <dt>L - Liskov Substitution Principle, 리스코프 치환 원칙</dt>
+  <dd>자식 클래스는 부모 클래스를 대체할 수 있어야 한다.</dd>
+  <dt>I - Interface Segregation Principle, 인터페이스 분리 원칙</dt>
+  <dd>클라이언트가 사용하지 않는 인터페이스에 의존하지 않아야 한다. 작고 구체적인 인터페이스로 분리한다.</dd>
+  <dt>D - Dependency Inversion Principle, 의존 역전 원칙</dt>
+  <dd>고수준 모듈은 저수준 모듈이 아니라 추상화에 의존해야 한다.</dd>
+</dl>
         <div class="step">• Tip: 암기: <strong>단개리인의</strong> (단일책임, 개방폐쇄, 리스코프, 인터페이스분리, 의존역전)</div>
         <div class="step">• SOLID는 <strong>결합도↓ 응집도↑</strong>를 위한 설계 원칙</div>
-        <div class="step">• 시험 빈출: 각 원칙의 영문 약자와 한글 의미 모두 숙지 필요</div>
+        <div class="step">• 각 원칙의 영문 명칭과 한글 의미를 함께 외우세요</div>
       </div>
     </div>
   </details>
@@ -721,38 +633,40 @@ D - ( ? )</code></pre>
   </div>
   <div class="question-body">
     <p class="q-text">다음 활동 다이어그램에서 <strong>(가)~(마)</strong> 기호의 명칭과 역할을 쓰시오.</p>
-<pre><code>        ● (가)
-        │
-        ▼
-  ┌───────────┐
-  │  주문 접수  │
-  └───────────┘
-        │
-    ◆ (나)
-   ╱       ╲
-[재고있음]  [재고없음]
-  │              │
-  ▼              ▼
-┌──────┐    ┌──────┐
-│결제처리│    │입고대기│
-└──────┘    └──────┘
-  │              │
-  ═══════════════    ← (다)
-  │              │
-  ▼              ▼
-┌──────┐    ┌──────┐
-│포장    │    │송장발행│
-└──────┘    └──────┘
-  │              │
-  ═══════════════    ← (라)
-        │
-        ▼
-  ┌───────────┐
-  │   배송      │
-  └───────────┘
-        │
-        ▼
-      ◉ (마)</code></pre>
+<svg class="figure" viewBox="0 0 330 510" width="330" height="510" role="img" aria-label="활동 다이어그램. (가)에서 시작해 주문 접수 뒤 (나)에서 재고 여부로 갈라진다. 재고가 없으면 입고를 기다린 뒤 합쳐진다. 결제 처리 뒤 굵은 가로선 (다)에서 포장과 송장 발행으로 나뉘고 (라)에서 합쳐져 배송 후 (마)로 끝난다.">
+  <circle class="solid" cx="120" cy="14" r="7"/>
+  <text x="140" y="19" text-anchor="start" class="key">(가)</text>
+  <path class="edge" d="M120 21 L120 42"/><path class="edge" d="M123.9 33.9 L120 42 L116.1 33.9"/>
+  <rect x="74" y="42" width="92" height="32" rx="14"/><text x="120" y="63.0" text-anchor="middle">주문 접수</text>
+  <path class="edge" d="M120 74 L120 95"/><path class="edge" d="M123.9 86.9 L120 95 L116.1 86.9"/>
+  <path class="shape" d="M120 95 L136 108 L120 121 L104 108Z"/>
+  <text x="96" y="113" text-anchor="end" class="key">(나)</text>
+  <path class="edge" d="M136 108 L258 108 L258 142"/><path class="edge" d="M261.9 133.9 L258 142 L254.1 133.9"/>
+  <text x="196" y="100" text-anchor="middle" class="note">[재고 없음]</text>
+  <rect x="212" y="142" width="92" height="32" rx="14"/><text x="258" y="163.0" text-anchor="middle">입고 대기</text>
+  <path class="edge" d="M120 121 L120 199"/><path class="edge" d="M123.9 190.9 L120 199 L116.1 190.9"/>
+  <text x="112" y="164" text-anchor="end" class="note">[재고 있음]</text>
+  <path class="edge" d="M258 174 L258 212 L136 212"/><path class="edge" d="M144.1 215.9 L136 212 L144.1 208.1"/>
+  <path class="shape" d="M120 199 L136 212 L120 225 L104 212Z"/>
+  <path class="edge" d="M120 225 L120 248"/><path class="edge" d="M123.9 239.9 L120 248 L116.1 239.9"/>
+  <rect x="74" y="248" width="92" height="32" rx="14"/><text x="120" y="269.0" text-anchor="middle">결제 처리</text>
+  <path class="edge" d="M120 280 L120 303"/><path class="edge" d="M123.9 294.9 L120 303 L116.1 294.9"/>
+  <path class="bar" d="M30 306 L250 306"/>
+  <text x="262" y="311" text-anchor="start" class="key">(다)</text>
+  <path class="edge" d="M66 309 L66 334"/><path class="edge" d="M69.9 325.9 L66 334 L62.1 325.9"/>
+  <path class="edge" d="M200 309 L200 334"/><path class="edge" d="M203.9 325.9 L200 334 L196.1 325.9"/>
+  <rect x="26" y="334" width="80" height="32" rx="14"/><text x="66" y="355.0" text-anchor="middle">포장</text>
+  <rect x="154" y="334" width="92" height="32" rx="14"/><text x="200" y="355.0" text-anchor="middle">송장 발행</text>
+  <path class="edge" d="M66 366 L66 391"/><path class="edge" d="M69.9 382.9 L66 391 L62.1 382.9"/>
+  <path class="edge" d="M200 366 L200 391"/><path class="edge" d="M203.9 382.9 L200 391 L196.1 382.9"/>
+  <path class="bar" d="M30 394 L250 394"/>
+  <text x="262" y="399" text-anchor="start" class="key">(라)</text>
+  <path class="edge" d="M120 397 L120 420"/><path class="edge" d="M123.9 411.9 L120 420 L116.1 411.9"/>
+  <rect x="80" y="420" width="80" height="32" rx="14"/><text x="120" y="441.0" text-anchor="middle">배송</text>
+  <path class="edge" d="M120 452 L120 476"/><path class="edge" d="M123.9 467.9 L120 476 L116.1 467.9"/>
+  <circle cx="120" cy="486" r="9"/><circle class="solid" cx="120" cy="486" r="5"/>
+  <text x="140" y="491" text-anchor="start" class="key">(마)</text>
+</svg>
   </div>
   <details>
     <summary>정답 및 해설 보기</summary>
@@ -765,37 +679,25 @@ D - ( ? )</code></pre>
         (마) 종료 노드 (Final Node)
       </div>
       <div class="explanation">
-<pre><code>┌─── 활동 다이어그램 구성요소 ─────────────────────┐
-│                                                    │
-│  ● 시작 노드 (Initial Node)                       │
-│    → 활동의 시작점, 검은 원                        │
-│                                                    │
-│  ◉ 종료 노드 (Activity Final Node)                │
-│    → 활동의 종료점, 이중 원                        │
-│                                                    │
-│  ◆ 결정 노드 (Decision Node)                      │
-│    → 조건에 따른 분기, 마름모                      │
-│    → 각 분기에 [가드 조건] 표기                    │
-│                                                    │
-│  ◆ 병합 노드 (Merge Node)                         │
-│    → 분기된 흐름을 하나로 합침, 마름모             │
-│    → 결정 노드와 모양 같으나 역할이 다름           │
-│                                                    │
-│  ═══ 포크 (Fork Bar)                              │
-│    → 하나의 흐름을 여러 병행 흐름으로 분리         │
-│    → 굵은 가로선, 동시 실행 시작                   │
-│                                                    │
-│  ═══ 조인 (Join Bar)                              │
-│    → 여러 병행 흐름을 하나로 합침                  │
-│    → 굵은 가로선, 모든 흐름 완료 대기              │
-│                                                    │
-│  ┌──────┐ 액션/활동 (Action/Activity)             │
-│  │ 이름  │ → 둥근 사각형                           │
-│  └──────┘                                          │
-│                                                    │
-│  ─────→  흐름 (Control Flow)                      │
-│    → 활동 간 제어 흐름, 화살표                     │
-└────────────────────────────────────────────────────┘</code></pre>
+<p class="figure-title">활동 다이어그램의 구성요소</p>
+<dl class="notes">
+  <dt>시작 노드(Initial Node)</dt>
+  <dd>활동의 시작점. 검은 원으로 그린다.</dd>
+  <dt>종료 노드(Activity Final Node)</dt>
+  <dd>활동의 종료점. 이중 원으로 그린다.</dd>
+  <dt>결정 노드(Decision Node)</dt>
+  <dd>조건에 따른 분기. 마름모로 그리고 각 분기에 [가드 조건]을 적는다.</dd>
+  <dt>병합 노드(Merge Node)</dt>
+  <dd>갈라진 흐름을 하나로 합친다. 결정 노드와 모양은 같지만 역할이 다르다.</dd>
+  <dt>포크(Fork Bar)</dt>
+  <dd>굵은 선. 하나의 흐름을 동시에 실행되는 여러 흐름으로 나눈다.</dd>
+  <dt>조인(Join Bar)</dt>
+  <dd>굵은 선. 여러 병행 흐름이 모두 끝나기를 기다려 하나로 합친다.</dd>
+  <dt>액션/활동(Action/Activity)</dt>
+  <dd>둥근 사각형 안에 이름을 쓴다.</dd>
+  <dt>흐름(Control Flow)</dt>
+  <dd>활동 사이의 제어 흐름을 화살표로 나타낸다.</dd>
+</dl>
         <div class="step">• <strong>Fork/Join</strong>: 병행 처리 (동시 실행) 표현</div>
         <div class="step">• <strong>Decision/Merge</strong>: 조건 분기/합류 표현</div>
         <div class="step">• Fork는 AND 분기 (모두 실행), Decision은 OR 분기 (하나만 실행)</div>

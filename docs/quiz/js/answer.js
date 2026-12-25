@@ -55,6 +55,9 @@ const GLOSS = /(?<!(?<![A-Za-z])[A-Za-z])\((?=[^()]*\p{L})([^()=<>]*)\)/gu;
 const LABEL = /^\s*([A-Z] -|[^:(]{1,20}:)\s+/;
 const SEVERAL_TERMS = /[,/→:;|=+—]|\s[-–]\s/;
 
+/* The question already says "인덱스 유형" or "( ) 이상": the kind alone names the term. */
+const KIND = /(?<=\S)\s+(?:인덱스|이상|모델|방법론|테스트)$/;
+
 const withoutGloss = (text) => text.replace(GLOSS, ' ');
 
 /* "폭포수(Waterfall) 모델" accepts itself, "폭포수 모델" and "Waterfall". The name in
@@ -63,7 +66,7 @@ const withoutGloss = (text) => text.replace(GLOSS, ' ');
 function acceptedForms(item, needsBothNames) {
   const term = item.replace(LABEL, '');
   if (needsBothNames) return [item, term].map(fold);
-  const forms = [item, withoutGloss(item), term, withoutGloss(term)];
+  const forms = [item, withoutGloss(item), term, withoutGloss(term), withoutGloss(term).trim().replace(KIND, '')];
   const glosses = [...term.matchAll(GLOSS)];
   if (glosses.length === 1 && !SEVERAL_TERMS.test(withoutGloss(term))) {
     const name = glosses[0][1].split(',')[0].replace(/^또는\s+/, '');

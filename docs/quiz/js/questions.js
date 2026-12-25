@@ -2,6 +2,7 @@
  * so the exam and the review page never need a second copy of the content. */
 import { findDeck } from './catalog.js';
 import { asksBothNames, isCodeOutput } from './answer.js';
+import { foldCode } from './ui/code.js';
 
 /* Text of the 정답 box with one output line per line. Source indentation is dropped,
  * but non-breaking spaces are part of the answer (printf padding). */
@@ -43,6 +44,7 @@ export async function loadCards(items) {
     const card = document.importNode(source, true);
     card.id = deck + '-q-' + q;
     card.dataset.group = findDeck(deck).group;
+    foldCode(card);
     return card;
   }));
 }

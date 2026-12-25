@@ -75,7 +75,7 @@
   <!-- Q1: SELECT + WHERE + ORDER BY -->
   <div class="question-card" id="q-1" data-q="1">
     <div class="question-header">
-      <span class="q-num">Q1</span>
+      <span class="q-num">문제 1</span>
       <div class="q-meta">
         <span class="q-topic">SELECT / WHERE / ORDER BY</span>
         <span class="q-diff">★★</span>
@@ -116,7 +116,7 @@
   <!-- Q2: GROUP BY + HAVING + 집계함수 -->
   <div class="question-card" id="q-2" data-q="2">
     <div class="question-header">
-      <span class="q-num">Q2</span>
+      <span class="q-num">문제 2</span>
       <div class="q-meta">
         <span class="q-topic">GROUP BY / HAVING / 집계함수</span>
         <span class="q-diff">★★★</span>
@@ -152,7 +152,7 @@
           <strong>풀이:</strong><br>
           <div class="step">1. GROUP BY STUDENT → 학생별 그룹화</div>
           <div class="step">2. AVG 계산: 홍길동=(85+90+75)/3≈83.3, 이순신=(95+80)/2=87.5, 강감찬=(70+65)/2=67.5</div>
-          <div class="step">3. HAVING AVG(POINT) >= 80 → 강감찬(67.5) 제외</div>
+          <div class="step">3. <code>HAVING AVG(POINT) &gt;= 80</code>에 맞지 않는 강감찬(67.5)은 제외</div>
           <div class="step">4. ORDER BY AVG_POINT DESC → 이순신(87.5), 홍길동(83.3)</div>
           <div class="trap">AVG 결과의 소수점 표현은 DBMS에 따라 다를 수 있음 (반올림/절삭 차이 주의)</div>
         </div>
@@ -163,7 +163,7 @@
   <!-- Q3: JOIN -->
   <div class="question-card" id="q-3" data-q="3">
     <div class="question-header">
-      <span class="q-num">Q3</span>
+      <span class="q-num">문제 3</span>
       <div class="q-meta">
         <span class="q-topic">JOIN (INNER, LEFT)</span>
         <span class="q-diff">★★★★</span>
@@ -192,7 +192,7 @@
       <pre><code><span class="kw">SELECT</span> S.SNAME, E.COURSE
 <span class="kw">FROM</span> STUDENT S <span class="kw">LEFT JOIN</span> ENROLL E
 <span class="kw">ON</span> S.SID = E.SID
-<span class="kw">ORDER BY</span> S.SNAME;</code></pre>
+<span class="kw">ORDER BY</span> S.SNAME, E.COURSE;</code></pre>
     </div>
     <details>
       <summary>답 / 해설 보기</summary>
@@ -207,7 +207,7 @@
           <div class="step">2. 김철수(SID=1) → DB, OS 두 과목 수강</div>
           <div class="step">3. 이영희(SID=2) → DB 한 과목 수강</div>
           <div class="step">4. 박민수(SID=3) → 수강 내역 없음 → COURSE가 NULL</div>
-          <div class="step">5. ORDER BY SNAME → 가나다순 정렬</div>
+          <div class="step">5. ORDER BY SNAME, COURSE → 이름을 가나다순으로, 이름이 같으면 과목순으로 정렬</div>
           <div class="trap">INNER JOIN이었다면 박민수는 결과에 포함되지 않음</div>
         </div>
       </div>
@@ -217,7 +217,7 @@
   <!-- Q4: 서브쿼리 -->
   <div class="question-card" id="q-4" data-q="4">
     <div class="question-header">
-      <span class="q-num">Q4</span>
+      <span class="q-num">문제 4</span>
       <div class="q-meta">
         <span class="q-topic">서브쿼리 (IN, EXISTS)</span>
         <span class="q-diff">★★★★</span>
@@ -246,8 +246,14 @@
       </div>
       <pre><code><span class="kw">SELECT</span> ENAME, SALARY
 <span class="kw">FROM</span> EMP
-<span class="kw">WHERE</span> DNO <span class="kw">IN</span> (<span class="kw">SELECT</span> DNO <span class="kw">FROM</span> DEPT <span class="kw">WHERE</span> LOC = <span class="str">'서울'</span>)
-  <span class="kw">AND</span> SALARY &gt; <span class="kw">ALL</span> (<span class="kw">SELECT</span> SALARY <span class="kw">FROM</span> EMP <span class="kw">WHERE</span> DNO = <span class="num">20</span>);</code></pre>
+<span class="kw">WHERE</span> DNO <span class="kw">IN</span> (
+    <span class="kw">SELECT</span> DNO <span class="kw">FROM</span> DEPT
+    <span class="kw">WHERE</span> LOC = <span class="str">'서울'</span>
+)
+<span class="kw">AND</span> SALARY &gt; <span class="kw">ALL</span> (
+    <span class="kw">SELECT</span> SALARY <span class="kw">FROM</span> EMP
+    <span class="kw">WHERE</span> DNO = <span class="num">20</span>
+);</code></pre>
     </div>
     <details>
       <summary>답 / 해설 보기</summary>
@@ -258,8 +264,9 @@
           <strong>풀이:</strong><br>
           <div class="step">1. 서브쿼리1: <code>SELECT DNO FROM DEPT WHERE LOC='서울'</code> → DNO = 10</div>
           <div class="step">2. 서브쿼리2: <code>SELECT SALARY FROM EMP WHERE DNO=20</code> → 3000</div>
-          <div class="step">3. <code>> ALL (3000)</code> → 3000보다 큰 모든 값 → SALARY > 3000</div>
-          <div class="step">4. DNO=10이면서 SALARY > 3000 → 김철수(3500), 이영희(4200)</div>
+          <div class="step">3. <code>&gt; ALL (3000)</code>은 “3000보다 커야 한다”는 조건이므로 SALARY가 3000을 넘는 행만 남음</div>
+          <div class="step">4. DNO가 10이고 SALARY가 3000을 넘는 행: 김철수(3500), 이영희(4200)</div>
+          <div class="step">5. ORDER BY가 없으므로 두 행의 순서는 바뀌어도 맞음</div>
           <div class="trap">ALL은 서브쿼리 결과의 모든 값보다 커야 함. ANY(=SOME)는 하나라도 만족하면 됨</div>
         </div>
       </div>
@@ -269,7 +276,7 @@
   <!-- Q5: CREATE TABLE + 제약조건 -->
   <div class="question-card" id="q-5" data-q="5">
     <div class="question-header">
-      <span class="q-num">Q5</span>
+      <span class="q-num">문제 5</span>
       <div class="q-meta">
         <span class="q-topic">CREATE TABLE / 제약조건</span>
         <span class="q-diff">★★★</span>
@@ -293,17 +300,14 @@
     <details>
       <summary>답 / 해설 보기</summary>
       <div class="answer-content">
-        <div class="answer-value">① PRIMARY KEY
-② NOT NULL
-③ REFERENCES 학과(DNO)  또는  FOREIGN KEY REFERENCES 학과(DNO)
-④ CHECK(AGE >= 18)</div>
+        <div class="answer-value">① PRIMARY KEY<br>② NOT NULL<br>③ REFERENCES 학과(DNO)  또는  FOREIGN KEY REFERENCES 학과(DNO)<br>④ CHECK(AGE >= 18)</div>
         <div class="explanation">
           <strong>풀이:</strong><br>
           <div class="step">① PRIMARY KEY — 기본키 제약조건 (자동으로 NOT NULL + UNIQUE 포함)</div>
           <div class="step">② NOT NULL — NULL 값 입력 불가 제약조건</div>
           <div class="step">③ REFERENCES 학과(DNO) — 외래키 제약조건, 참조 테이블과 컬럼 명시</div>
           <div class="step">④ CHECK(AGE >= 18) — 도메인 제약조건, 18 이상의 값만 허용</div>
-          <div class="trap">FOREIGN KEY는 컬럼 레벨에서 REFERENCES만 쓰거나, 테이블 레벨에서 FOREIGN KEY(DNO) REFERENCES 학과(DNO) 형태도 가능</div>
+          <div class="trap">외래키는 컬럼 옆에 REFERENCES만 쓰거나(SQL Server는 FOREIGN KEY REFERENCES도 가능), 테이블 레벨에서 FOREIGN KEY(DNO) REFERENCES 학과(DNO) 형태도 가능</div>
         </div>
       </div>
     </details>
@@ -312,7 +316,7 @@
   <!-- Q6: INSERT, UPDATE, DELETE -->
   <div class="question-card" id="q-6" data-q="6">
     <div class="question-header">
-      <span class="q-num">Q6</span>
+      <span class="q-num">문제 6</span>
       <div class="q-meta">
         <span class="q-topic">INSERT / UPDATE / DELETE</span>
         <span class="q-diff">★★</span>
@@ -329,9 +333,15 @@
           <tr><td>3</td><td>모니터</td><td>250000</td></tr>
         </table>
       </div>
-      <pre><code><span class="kw">INSERT INTO</span> PRODUCT <span class="kw">VALUES</span> (<span class="num">4</span>, <span class="str">'스피커'</span>, <span class="num">80000</span>);
-<span class="kw">UPDATE</span> PRODUCT <span class="kw">SET</span> PRICE = PRICE * <span class="num">1.1</span> <span class="kw">WHERE</span> PRICE &lt; <span class="num">100000</span>;
-<span class="kw">DELETE FROM</span> PRODUCT <span class="kw">WHERE</span> PNAME = <span class="str">'모니터'</span>;</code></pre>
+      <pre><code><span class="kw">INSERT INTO</span> PRODUCT
+<span class="kw">VALUES</span> (<span class="num">4</span>, <span class="str">'스피커'</span>, <span class="num">80000</span>);
+
+<span class="kw">UPDATE</span> PRODUCT
+<span class="kw">SET</span> PRICE = PRICE * <span class="num">1.1</span>
+<span class="kw">WHERE</span> PRICE &lt; <span class="num">100000</span>;
+
+<span class="kw">DELETE FROM</span> PRODUCT
+<span class="kw">WHERE</span> PNAME = <span class="str">'모니터'</span>;</code></pre>
     </div>
     <details>
       <summary>답 / 해설 보기</summary>
@@ -343,7 +353,7 @@
         <div class="explanation">
           <strong>풀이:</strong><br>
           <div class="step">1. INSERT → (4, 스피커, 80000) 추가</div>
-          <div class="step">2. UPDATE → PRICE < 100000인 행(키보드50000, 마우스30000, 스피커80000)에 1.1배 적용 → 55000, 33000, 88000</div>
+          <div class="step">2. UPDATE → 가격이 100000보다 작은 행(키보드50000, 마우스30000, 스피커80000)에 1.1배 적용 → 55000, 33000, 88000</div>
           <div class="step">3. DELETE → PNAME='모니터' 행 삭제 (모니터 250000은 UPDATE 조건에 해당 안 됨, 그대로 250000이었다가 삭제)</div>
           <div class="trap">UPDATE의 WHERE 조건은 UPDATE 실행 시점의 값을 기준으로 판단함</div>
         </div>
@@ -354,7 +364,7 @@
   <!-- Q7: VIEW -->
   <div class="question-card" id="q-7" data-q="7">
     <div class="question-header">
-      <span class="q-num">Q7</span>
+      <span class="q-num">문제 7</span>
       <div class="q-meta">
         <span class="q-topic">VIEW 생성과 활용</span>
         <span class="q-diff">★★★</span>
@@ -384,8 +394,7 @@
     <details>
       <summary>답 / 해설 보기</summary>
       <div class="answer-content">
-        <div class="answer-value">① CREATE (또는 CREATE OR REPLACE)
-② DROP</div>
+        <div class="answer-value">① CREATE (또는 CREATE OR REPLACE)<br>② DROP</div>
         <div class="explanation">
           <strong>풀이:</strong><br>
           <div class="step">① <code>CREATE VIEW</code> — 뷰를 생성하는 DDL. 이미 존재할 경우를 대비해 <code>CREATE OR REPLACE VIEW</code>도 가능</div>
@@ -400,7 +409,7 @@
   <!-- Q8: GRANT / REVOKE -->
   <div class="question-card" id="q-8" data-q="8">
     <div class="question-header">
-      <span class="q-num">Q8</span>
+      <span class="q-num">문제 8</span>
       <div class="q-meta">
         <span class="q-topic">권한관리 GRANT / REVOKE</span>
         <span class="q-diff">★★★</span>
@@ -420,10 +429,7 @@
     <details>
       <summary>답 / 해설 보기</summary>
       <div class="answer-content">
-        <div class="answer-value">① GRANT
-② SELECT, INSERT
-③ WITH GRANT OPTION
-④ REVOKE</div>
+        <div class="answer-value">① GRANT<br>② SELECT, INSERT<br>③ WITH GRANT OPTION<br>④ REVOKE</div>
         <div class="explanation">
           <strong>풀이:</strong><br>
           <div class="step">① <code>GRANT</code> — 권한 부여 DCL 명령어</div>
@@ -439,7 +445,7 @@
   <!-- Q9: 윈도우 함수 -->
   <div class="question-card" id="q-9" data-q="9">
     <div class="question-header">
-      <span class="q-num">Q9</span>
+      <span class="q-num">문제 9</span>
       <div class="q-meta">
         <span class="q-topic">윈도우 함수 (RANK, ROW_NUMBER)</span>
         <span class="q-diff">★★★★</span>
@@ -459,9 +465,16 @@
         </table>
       </div>
       <pre><code><span class="kw">SELECT</span> NAME, CLASS, SCORE,
-       <span class="fn">RANK</span>() <span class="kw">OVER</span> (<span class="kw">PARTITION BY</span> CLASS <span class="kw">ORDER BY</span> SCORE <span class="kw">DESC</span>) <span class="kw">AS</span> RK,
-       <span class="fn">ROW_NUMBER</span>() <span class="kw">OVER</span> (<span class="kw">PARTITION BY</span> CLASS <span class="kw">ORDER BY</span> SCORE <span class="kw">DESC</span>) <span class="kw">AS</span> RN
-<span class="kw">FROM</span> RESULT;</code></pre>
+    <span class="fn">RANK</span>() <span class="kw">OVER</span> (
+        <span class="kw">PARTITION BY</span> CLASS
+        <span class="kw">ORDER BY</span> SCORE <span class="kw">DESC</span>
+    ) <span class="kw">AS</span> RK,
+    <span class="fn">ROW_NUMBER</span>() <span class="kw">OVER</span> (
+        <span class="kw">PARTITION BY</span> CLASS
+        <span class="kw">ORDER BY</span> SCORE <span class="kw">DESC</span>, NAME <span class="kw">DESC</span>
+    ) <span class="kw">AS</span> RN
+<span class="kw">FROM</span> RESULT
+<span class="kw">ORDER BY</span> CLASS, RN;</code></pre>
     </div>
     <details>
       <summary>답 / 해설 보기</summary>
@@ -476,9 +489,9 @@
           <div class="step">1. <code>PARTITION BY CLASS</code> → 반(A, B)별로 분리하여 순위 산출</div>
           <div class="step">2. A반: 김철수(95)→1위, 이영희/박민수(90)→공동 2위</div>
           <div class="step">3. <code>RANK()</code> → 동일 점수는 같은 순위, 다음 순위 건너뜀 (1, 2, 2, 4…)</div>
-          <div class="step">4. <code>ROW_NUMBER()</code> → 동일 점수라도 고유 번호 부여 (1, 2, 3…)</div>
+          <div class="step">4. <code>ROW_NUMBER()</code> → 동일 점수라도 고유 번호 부여 (1, 2, 3…). 90점이 두 명이므로 <code>NAME DESC</code>에 따라 이영희가 2, 박민수가 3</div>
           <div class="step">5. B반: 정수현(100)→1위, 최지연(85)→2위</div>
-          <div class="trap">DENSE_RANK()는 동일 순위 후 다음 순위를 건너뛰지 않음 (1, 2, 2, 3…)</div>
+          <div class="trap">ROW_NUMBER()의 정렬 기준에 NAME이 없으면 동점자의 번호는 실행할 때마다 달라질 수 있음. DENSE_RANK()는 동일 순위 다음에 순위를 건너뛰지 않음 (1, 2, 2, 3…)</div>
         </div>
       </div>
     </details>
@@ -487,7 +500,7 @@
   <!-- Q10: 트랜잭션 -->
   <div class="question-card" id="q-10" data-q="10">
     <div class="question-header">
-      <span class="q-num">Q10</span>
+      <span class="q-num">문제 10</span>
       <div class="q-meta">
         <span class="q-topic">트랜잭션 (COMMIT, ROLLBACK, SAVEPOINT)</span>
         <span class="q-diff">★★★</span>

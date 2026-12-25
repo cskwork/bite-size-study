@@ -6,6 +6,7 @@ import { PROGRESS_KEY, loadProgress, updateProgress } from '../storage.js';
 import { enhanceCard } from '../ui/card.js';
 import { el } from '../ui/dom.js';
 import { createEmptyState } from '../ui/empty.js';
+import { createFinishSheet } from '../ui/finish.js';
 
 export async function initReviewPage() {
   const list = document.querySelector('[data-review-list]');
@@ -50,12 +51,24 @@ export async function initReviewPage() {
     view.setGrade('');
     return view;
   });
-  list.replaceChildren(...cards);
+  const finish = createFinishSheet();
+  list.replaceChildren(...cards, finish.node);
 
   function renderSummary() {
     const data = loadProgress();
     const fixed = items.filter(({ deck, q }) => gradeOf(data, deck, q) === 'right').length;
     summary.textContent = `틀린 문제 ${items.length}개` + (fixed ? ` · 다시 맞힌 문제 ${fixed}개` : '');
+    if (!cards.some((card) => card.dataset.grade)) return finish.hide();
+    const left = wrongQuestions(data).length;
+    const home = (type) => el('a', { class: type, href: 'index.html#decks-title', text: '과목 고르기' });
+    finish.show({
+      title: left ? `${items.length}문제 중 ${fixed}문제를 다시 맞혔어요` : '틀린 문제를 모두 다시 맞혔어요',
+      right: fixed,
+      wrong: left,
+      actions: left
+        ? [el('a', { class: 'btn-primary', href: 'review.html', text: `남은 문제 ${left}개 다시 풀기` }), home('btn-outline')]
+        : [home('btn-primary')]
+    });
   }
 
   const showDeck = (wanted) => {

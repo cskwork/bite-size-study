@@ -4,7 +4,7 @@
  * Web fonts are left to the browser: a fetch() from here to another origin is
  * blocked by connect-src 'self', which used to break the fonts on return visits.
  */
-const CACHE_NAME = 'eip-quiz-v4';
+const CACHE_NAME = 'eip-quiz-v5';
 const PRECACHE = [
   './',
   './index.html',
@@ -22,6 +22,9 @@ const PRECACHE = [
   './js/ui/mark.js',
   './js/ui/card.js',
   './js/ui/empty.js',
+  './js/ui/code.js',
+  './js/ui/finish.js',
+  './js/ui/offline.js',
   './js/pages/hub.js',
   './js/pages/deck.js',
   './js/pages/review.js',
@@ -41,6 +44,10 @@ const PRECACHE = [
   './exam.html',
   './review.html',
   './img/hero-decks.webp',
+  './img/hero-decks-900.webp',
+  './img/hero-decks-dark.webp',
+  './img/hero-decks-dark-900.webp',
+  './fonts/arrows.woff2',
   './img/empty-ring.webp',
   './icons/icon-192.svg',
   './icons/icon-512.svg'
